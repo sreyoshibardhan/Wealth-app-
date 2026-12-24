@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify OTP · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">03 · Verify OTP</span>
+  <span class="proto-step"><a href="Login.dc.html" aria-label="Previous screen: 02 Mobile login" title="02 Mobile login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="Profile.dc.html" aria-label="Next screen: 04 PAN details" title="04 PAN details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 24px 40px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="Login.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <a href="PersonaIntro.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 12px 4px">Skip</a>
+  </div>
+
+  <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">Step 2 of 5</div>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.5px">Enter the 6-digit code</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">Sent by SMS to +91 98765 43210. <a href="Login.dc.html" style="font-weight: 500">Change</a></p>
+  </div>
+
+  <label style="margin-top: 28px; position: relative; display: block; cursor: text"><div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px"><div style="{{ s0 }}">{{ d0 }}</div><div style="{{ s1 }}">{{ d1 }}</div><div style="{{ s2 }}">{{ d2 }}</div><div style="{{ s3 }}">{{ d3 }}</div><div style="{{ s4 }}">{{ d4 }}</div><div style="{{ s5 }}">{{ d5 }}</div></div><input aria-label="6-digit code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ otp }}" onChange="{{ onOtp }}" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px"></label>
+
+  <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-size: 14px; color: #4F4C4D">Didn't get it?</span>
+    <span style="font-size: 14px; font-weight: 500; color: #4F4C4D">Resend in 0:24</span>
+  </div>
+
+  
+
+  <a href="{{ ctaHref }}" aria-disabled="{{ ctaDisabled }}" style="{{ ctaStyle }}">Verify</a>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { otp: '' }; }
+  renderVals() {
+    const BOX = "height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 500; color: #231F20; box-sizing: border-box; ";
+    const CTA_BASE = "margin-top: auto; height: 54px; border-radius: 12px; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none";
+    const NEXT = "Profile.dc.html";
+    const v = {};
+    const otp = this.state.otp || '';
+    v.otp = otp;
+    v.onOtp = (e) => this.setState({ otp: String(e.target.value || '').replace(/\D/g, '').slice(0, 6) });
+    for (let i = 0; i < 6; i++) {
+      const filled = i < otp.length, cur = i === otp.length;
+      v['d' + i] = otp[i] || '';
+      v['s' + i] = BOX + (filled ? 'border: 1px solid #6E52FA; background: #F8F5FF' : cur ? 'border: 2px solid #231F20; background: #FFFFFF' : 'border: 1px solid #DADADF; background: #FFFFFF');
+    }
+    const ok = otp.length === 6;
+    v.ctaHref = ok ? NEXT : '#';
+    v.ctaDisabled = ok ? 'false' : 'true';
+    v.ctaStyle = CTA_BASE + (ok ? '; background: #0C0C0C; color: #FFFFFF' : '; background: #E5E5E8; color: #757373; pointer-events: none');
+    return v;
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

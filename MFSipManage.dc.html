@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage SIP · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">57 · Manage SIP</span>
+  <span class="proto-step"><a href="MFRedeemDone.dc.html" aria-label="Previous screen: 56 Redeem · placed" title="56 Redeem · placed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="MFExternalDetail.dc.html" aria-label="Next screen: 58 Mutual fund › bought elsewhere" title="58 Mutual fund › bought elsewhere"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 900px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden; font-variant-numeric: tabular-nums">
+<div style="padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 16px; min-height: 900px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 44px"><a href="MFFundDetail.dc.html" aria-label="Back" style="width: 40px; height: 40px; margin-left: -8px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 18l-6-6 6-6"></path></svg></a><span style="flex: 1; font-size: 16px; font-weight: 500">Manage SIP</span></div><div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">₹15,000 · monthly</span><span style="font-size: 12px; color: #757373">Parag Parikh Flexi Cap · 1st of month</span></div><span style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 100px; background: #E8F6EC; font-size: 12px; color: #15803D; white-space: nowrap">Active</span></div><div style="display: flex; justify-content: space-between"><span style="font-size: 13px; color: #4F4C4D">Next instalment</span><span style="font-size: 13px; font-weight: 600">1 Nov</span></div><div style="display: flex; justify-content: space-between"><span style="font-size: 13px; color: #4F4C4D">Instalments paid</span><span style="font-size: 13px; font-weight: 600">34</span></div></div><a href="#" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #231F20"><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Change amount or date</span><span style="font-size: 12px; color: #757373">Applies from the next instalment</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #231F20"><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Add a yearly step-up</span><span style="font-size: 12px; color: #757373">Raise the SIP by a % every year</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #231F20"><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Pause SIP</span><span style="font-size: 12px; color: #757373">1 to 6 months, no charges</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #231F20"><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Switch to another fund</span><span style="font-size: 12px; color: #757373">Within the same fund house</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #B42318"><span style="flex: 1; font-size: 14px; font-weight: 500">Stop SIP</span></a><div style="display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: #F8F5FF"><span style="display: contents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span><span style="font-size: 12px; line-height: 1.5; color: #231F20">Ananya suggests a 10% step-up to stay on track for Retirement 2045.</span></div>
+</div>
+
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

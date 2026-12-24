@@ -1,0 +1,60 @@
+# Pocketful Wealth · client app prototype
+
+A clickable prototype of the Pocketful Wealth client mobile app, built from the Phase 1 screens of the
+"Wealth App — Client Mobile Flow" design canvas. These are designed screens with sample data; nothing here
+is a live product.
+
+What's in it: 72 screens in 8 sections:
+
+- sign-up and log in, including log in with a Pocketful account;
+- linking mutual funds through MFCentral QR;
+- Finvu account linking and the credit report;
+- the investor profile (persona);
+- the portfolio tabs;
+- inbox, recommendations, explore and profile;
+- buying and selling mutual funds, PMS and AIF.
+
+`index.html` lists every screen. Each screen has a small bar on top with **All screens** and previous / next
+arrows that step through the screens in canvas order. Tap inside a screen to follow the flow the way a
+client would.
+
+## Deploy on Vercel
+
+It's a plain static site with no build step.
+
+1. In Vercel, choose **Add New… → Project** and import this repository.
+2. For **Framework Preset**, pick **Other**. Leave the build command empty and the output directory as the
+   repository root.
+3. Click **Deploy**.
+
+Once the project is connected, every push to `main` redeploys the site on its own.
+
+To preview it locally instead, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Updating from the design canvas
+
+The canvas isn't connected to this repository, so design changes don't arrive here by themselves.
+
+To update the site:
+
+1. Export the canvas project folder. That's the folder with `canvas.json` and the `*.dc.html` screens.
+2. Run:
+
+   ```
+   python3 tools/build_prototype.py <exported project folder> . --thumbs
+   ```
+
+   `--thumbs` refreshes the index thumbnails. It needs `pip install playwright` and `playwright install chromium`.
+3. Commit and push.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | Screen index, grouped by canvas section |
+| `*.dc.html` | One page per screen. The file names match the canvas, so links between screens work as designed |
+| `js/screen-runtime.js` | Small renderer for the screen templates, with taps, inputs and state |
+| `css/prototype.css` | The frame around each screen, and the index |
+| `css/fonts.css`, `fonts/` | Figtree, self-hosted (SIL Open Font License, see `fonts/OFL.txt`) |
+| `assets/` | Pocketful logo and index thumbnails |
+| `tools/build_prototype.py` | Rebuilds the site from a canvas export. It isn't deployed (see `.vercelignore`) |

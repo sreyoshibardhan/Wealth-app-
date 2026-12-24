@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendation · plan · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+[data-tabs]::-webkit-scrollbar{display:none}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">45 · Recommendation · plan</span>
+  <span class="proto-step"><a href="Inbox.dc.html" aria-label="Previous screen: 44 Inbox (RM nudges)" title="44 Inbox (RM nudges)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="Executed.dc.html" aria-label="Next screen: 46 Rebalance plan · steps" title="46 Rebalance plan · steps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1300px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden; font-variant-numeric: tabular-nums">
+<div style="padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 44px"><a href="Inbox.dc.html" aria-label="Back" style="width: 40px; height: 40px; margin-left: -8px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 18l-6-6 6-6"></path></svg></a><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.4px; padding: 4px 8px; border-radius: 6px; background: #FEF1E8; color: #B4480F">FROM YOUR RM</span></div>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.4px">Rebalance ₹5 L from small-cap to flexi-cap</h1>
+<div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 0px"><div style="display: flex; gap: 12px"><div style="width: 40px; height: 40px; border-radius: 20px; background: #F8F5FF; color: #6E52FA; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Ananya Mehta · your RM</span><span style="font-size: 14px; line-height: 1.55; color: #4F4C4D">"Your small-cap fund has grown past your target. Moving ₹5 L into flexi-cap locks in some gains and lowers volatility."</span></div></div></div>
+<div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 600">Small-cap share of your equity</span><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #4F4C4D">Now</span><span style="font-weight: 600">24%</span></div><div style="height: 10px; border-radius: 5px; background: #F4F4F4"><div style="width: 24%; height: 10px; border-radius: 5px; background: #FC9502"></div></div></div><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #4F4C4D">After</span><span style="font-weight: 600">16%</span></div><div style="height: 10px; border-radius: 5px; background: #F4F4F4"><div style="width: 16%; height: 10px; border-radius: 5px; background: #6E52FA"></div></div></div><span style="font-size: 12px; color: #757373">Your target: 15%</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">How to do it</h2><span style="font-size: 12px; color: #757373">2 steps</span></div>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #FDECEC"><span style="color: #A32D2D">SELL</span></span><span style="padding: 2px 8px; border-radius: 100px; background: #F4F4F4; font-size: 11px; color: #4F4C4D">Groww</span><span style="flex: 1"></span><span style="font-size: 15px; font-weight: 600">₹5,00,000</span></div><span style="font-size: 14px; font-weight: 500">Nippon India Small Cap · Direct Growth</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">This fund is on Groww, so you'll sell it in your Groww app. We'll pick it up from your next sync.</span></div>
+<div style="padding: 14px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #E8F6EC"><span style="color: #15803D">BUY</span></span><span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 100px; background: #F8F5FF; font-size: 11px; color: #231F20"><img src="assets/pocketful-logo.png" alt="" style="width: 12px; height: 12px; border-radius: 3px">Pocketful</span><span style="flex: 1"></span><span style="font-size: 15px; font-weight: 600">₹5,00,000</span></div><span style="font-size: 14px; font-weight: 500">Parag Parikh Flexi Cap · Direct Growth</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">You hold this fund on Pocketful, so you can buy it right here once the sale money lands in your bank.</span></div>
+<div style="padding: 4px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 0px"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; "><span style="font-size: 14px; color: #4F4C4D">Exit load</span><span style="font-size: 14px; font-weight: 600; text-align: right">Nil · held over 1 year</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid #F0F0F3;"><span style="font-size: 14px; color: #4F4C4D">Est. capital gains tax</span><span style="font-size: 14px; font-weight: 600; text-align: right">₹[calculated]</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid #F0F0F3;"><span style="font-size: 14px; color: #4F4C4D">Money out of the market</span><span style="font-size: 14px; font-weight: 600; text-align: right">~2–3 working days</span></div></div>
+<p style="margin: 0; font-size: 11px; line-height: 1.5; color: #757373">Advice by Ananya Mehta, [Entity name], [SEBI registration no.]. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.</p>
+<div style="display: flex; flex-direction: column; gap: 10px"><a href="Executed.dc.html" style="height: 52px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Accept plan</a><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><a href="Inbox.dc.html" style="height: 46px; border-radius: 12px; border: 1px solid #DADADF; color: #231F20; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Ask Ananya</a><a href="Inbox.dc.html" style="height: 46px; border-radius: 12px; border: 1px solid #DADADF; color: #231F20; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Not now</a></div></div>
+</div>
+
+
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

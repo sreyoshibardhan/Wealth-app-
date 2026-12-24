@@ -1,0 +1,95 @@
+/* Prototype chrome around each screen, and the screen index. The screens keep their own inline styles. */
+
+:root {
+  --ink: #231F20;
+  --ink-2: #4F4C4D;
+  --ink-3: #757373;
+  --line: #E8E8EE;
+  --purple: #6E52FA;
+  --purple-tint: #F8F5FF;
+  --purple-line: #E4DCFF;
+  --page: #F2F1F6;
+}
+
+html { background: var(--page); }
+body.proto { margin: 0; background: var(--page); color: var(--ink); font-family: Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* ---------- screen pages ---------- */
+
+.proto-bar {
+  width: 390px; max-width: 100%; margin: 0 auto; box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; padding: 14px 0 12px;
+  font-size: 13px; line-height: 1.3;
+}
+.proto-bar a { color: var(--ink-2); text-decoration: none; }
+.proto-bar a:hover { color: var(--purple); }
+.proto-bar .proto-home { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; white-space: nowrap; }
+.proto-bar .proto-title { flex: 1; min-width: 0; text-align: center; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto-bar .proto-step { display: inline-flex; gap: 4px; }
+.proto-bar .proto-step a, .proto-bar .proto-step span {
+  width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.proto-bar .proto-step span { opacity: .4; }
+
+.proto-stage { display: flex; justify-content: center; padding: 0 0 48px; }
+.proto-screen {
+  background: #FFFFFF; border-radius: 20px; overflow: clip;
+  box-shadow: 0 1px 2px rgba(35, 31, 32, .06), 0 12px 40px rgba(35, 31, 32, .10);
+}
+
+@media (max-width: 480px) {
+  .proto-bar { padding: 8px 12px; }
+  .proto-stage { padding: 0; }
+  .proto-screen { border-radius: 0; box-shadow: none; }
+}
+
+/* ---------- index ---------- */
+
+.ix { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; box-sizing: border-box; }
+.ix-head { display: flex; align-items: center; gap: 12px; }
+.ix-head img { width: 40px; height: 40px; border-radius: 11px; }
+.ix-brand { font-size: 15px; font-weight: 600; color: var(--purple); }
+.ix-brand small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.ix h1 { margin: 28px 0 0; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.6px; max-width: 720px; }
+.ix-lede { margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 680px; }
+.ix-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.ix-btn {
+  height: 48px; padding: 0 20px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 500; text-decoration: none; background: #0C0C0C; color: #FFFFFF;
+}
+.ix-btn.alt { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); }
+.ix-btn:hover { opacity: .9; }
+.ix-meta { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+
+.ix-toc { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ix-toc a {
+  font-size: 13px; text-decoration: none; color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 12px;
+}
+.ix-toc a:hover { border-color: var(--purple); color: var(--purple); }
+
+.ix-section { margin-top: 48px; scroll-margin-top: 20px; }
+.ix-section h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+.ix-section h3 { margin: 6px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
+.ix-note {
+  margin: 14px 0 0; max-width: 760px; padding: 12px 14px; border-radius: 12px; background: var(--purple-tint);
+  border: 1px solid var(--purple-line); font-size: 14px; line-height: 1.5; color: var(--ink-2);
+}
+.ix-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.ix-card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
+.ix-thumb {
+  aspect-ratio: 390 / 600; border-radius: 14px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(35, 31, 32, .05);
+}
+.ix-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ix-card:hover .ix-thumb { border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-line); }
+.ix-code { font-size: 12px; font-weight: 600; color: var(--purple); }
+.ix-name { font-size: 14px; line-height: 1.3; color: var(--ink); }
+.ix-foot { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--ink-3); max-width: 760px; }
+
+@media (max-width: 600px) {
+  .ix { padding: 28px 16px 64px; }
+  .ix h1 { font-size: 28px; }
+  .ix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}

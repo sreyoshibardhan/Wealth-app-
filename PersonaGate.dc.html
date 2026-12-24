@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile needed (sheet, shown later) · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+[data-tabs]::-webkit-scrollbar{display:none}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">IP6 · Profile needed (sheet, shown later)</span>
+  <span class="proto-step"><a href="PersonaResult.dc.html" aria-label="Previous screen: IP5 Investor profile · your persona" title="IP5 Investor profile · your persona"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="Home.dc.html" aria-label="Next screen: 29 Portfolio · Net worth (home)" title="29 Portfolio · Net worth (home)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden; font-variant-numeric: tabular-nums">
+<div style="padding: 12px 20px 110px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px">
+<img src="assets/pocketful-logo.png" alt="" style="width: 30px; height: 30px; border-radius: 8px">
+<span style="flex: 1; font-size: 19px; font-weight: 600; color: #6E52FA; letter-spacing: -0.2px">Pocketful</span>
+<a href="Me.dc.html" aria-label="Your profile" style="width: 40px; height: 40px; border-radius: 20px; background: #F8F5FF; border: 1px solid #E4DCFF; box-sizing: border-box; color: #6E52FA; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">RS</a>
+</div>
+<nav aria-label="Portfolio sections" style="margin: -4px -20px 0; border-bottom: 1px solid #E8E8EE">
+<div data-tabs="" style="display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch"><a href="Home.dc.html" aria-current="page" style="height: 42px; padding: 0 2px; border-bottom: 2px solid #6E52FA; box-sizing: border-box; color: #231F20; font-size: 14px; font-weight: 600; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">Net worth</a><a href="MutualFunds.dc.html" style="height: 42px; padding: 0 2px; border-bottom: 2px solid transparent; box-sizing: border-box; color: #757373; font-size: 14px; font-weight: 400; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">Mutual funds</a><a href="Equities.dc.html" style="height: 42px; padding: 0 2px; border-bottom: 2px solid transparent; box-sizing: border-box; color: #757373; font-size: 14px; font-weight: 400; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">Stocks &amp; ETFs</a><a href="BankAccounts.dc.html" style="height: 42px; padding: 0 2px; border-bottom: 2px solid transparent; box-sizing: border-box; color: #757373; font-size: 14px; font-weight: 400; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">Banks</a><a href="Deposits.dc.html" style="height: 42px; padding: 0 2px; border-bottom: 2px solid transparent; box-sizing: border-box; color: #757373; font-size: 14px; font-weight: 400; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">Deposits</a><a href="NPS.dc.html" style="height: 42px; padding: 0 2px; border-bottom: 2px solid transparent; box-sizing: border-box; color: #757373; font-size: 14px; font-weight: 400; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">NPS</a><a href="PMSAIF.dc.html" style="height: 42px; padding: 0 2px; border-bottom: 2px solid transparent; box-sizing: border-box; color: #757373; font-size: 14px; font-weight: 400; display: flex; align-items: center; flex: none; text-decoration: none; white-space: nowrap">PMS &amp; AIF</a></div>
+</nav>
+<div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 4px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; color: #4F4C4D">Your net worth</span><button aria-label="Hide amounts" style="width: 40px; height: 28px; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+<span style="font-size: 32px; font-weight: 600; letter-spacing: -0.8px">₹4,14,62,400</span>
+<span style="font-size: 14px; font-weight: 500; color: #15803D">▲ ₹1.84 L today · +0.45%</span></div>
+<svg width="100%" height="84" viewBox="0 0 350 84" preserveAspectRatio="none" role="img" aria-label="Net worth over 6 months, rising from ₹3.83 Cr to ₹4.15 Cr">
+<path d="M0 66 L35 62 L70 64 L105 54 L140 57 L175 46 L210 48 L245 36 L280 38 L315 24 L350 16 L350 84 L0 84 Z" fill="#EFEAFF"></path>
+<path d="M0 66 L35 62 L70 64 L105 54 L140 57 L175 46 L210 48 L245 36 L280 38 L315 24 L350 16" fill="none" stroke="#6E52FA" stroke-width="2.5" stroke-linejoin="round"></path></svg></div>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 62px; box-sizing: border-box; padding: 8px; background: rgba(244, 244, 244, 0.94); border: 1px solid #FFFFFF; border-radius: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><a href="Home.dc.html" aria-current="page" style="background: #EDEDED; border-radius: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #6E52FA; font-size: 10px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>Portfolio</a><a href="Explore.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>Explore</a><a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>Inbox</a></nav>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12, 12, 12, 0.45)"></div><a href="Home.dc.html" aria-label="Close" style="position: absolute; left: 50%; bottom: 536px; margin-left: -22px; width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div role="dialog" aria-label="Finish your investor profile" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: #F8F5FF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6E52FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM3 21c0-4 3-6 7-6 1.4 0 2.6.2 3.6.7M15 18l2 2 4-4"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600">Finish your investor profile first</h2><span style="font-size: 14px; line-height: 1.5; color: #4F4C4D">We need it before we plan goals, check your portfolio or take your interest in a PMS or AIF. It's 3 short steps, and most of it is filled in from your accounts.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span style="font-size: 14px; line-height: 1.4">Goals and the portfolio check use your risk level</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span style="font-size: 14px; line-height: 1.4">PMS and AIF strategies are matched to it</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span style="font-size: 14px; line-height: 1.4">Ananya, your RM, sees it and plans with you</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px"><a href="PersonaIntro.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Continue · about 2 minutes</a><a href="Home.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none">Not now</a></div>
+</div>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

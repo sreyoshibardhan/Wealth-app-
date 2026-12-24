@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFCentral · configure CAS QR · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#1F2937}a:hover{color:#4A1FB8}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">09 · MFCentral · configure CAS QR</span>
+  <span class="proto-step"><a href="MFCentralOtp.dc.html" aria-label="Previous screen: 08 MFCentral · OTP" title="08 MFCentral · OTP"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="MFCentralQrReady.dc.html" aria-label="Next screen: 10 MFCentral · QR generated" title="10 MFCentral · QR generated"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1040px; box-sizing: border-box; font-family: Figtree, system-ui, sans-serif; background: #FFFFFF; color: #111827; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 10px 12px 10px; background: #F3F4F6; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 8px">
+<a href="MFImportIntro.dc.html" aria-label="Close and return to app" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex: 1; height: 36px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span style="font-size: 13px; font-weight: 600; color: #374151">[MFCentral URL]</span></div>
+<a href="PersonaIntro.dc.html" style="height: 44px; padding: 0 8px; display: flex; align-items: center; flex: none; font-size: 14px; font-weight: 500; color: #6E52FA; text-decoration: none">Skip</a></div>
+<div style="margin: 12px 16px 0; padding: 8px 12px; border-radius: 10px; border: 1px dashed #9CA3AF; font-size: 12px; font-weight: 600; color: #4B5563; text-align: center">MFCentral-hosted page · reference wireframe</div><div style="margin: 12px 16px 0; padding: 12px 14px; border-radius: 12px; background: #E5E7EB; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 800">MFCentral</span><span style="font-size: 12px; color: #4B5563">Secure CAS document processing</span></div><div style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<h2 style="margin: 0; font-size: 21px; font-weight: 800">Generate QR code for CAS request</h2>
+<div style="padding: 12px 14px; border-radius: 12px; background: #F3F4F6; font-size: 13px; line-height: 1.5; color: #374151">Your PAN and mobile number are verified. Choose what to include in your statement.</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 800">What type of data?</span><div style="height: 42px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700">Regular + Direct investments<span aria-hidden="true">▾</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 800">How much detail?</span><div style="height: 42px; border-radius: 10px; border: 1px solid #9CA3AF; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700">Transactions<span aria-hidden="true">▾</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 800">Fund houses to include</span>
+<div style="display: flex; gap: 8px; align-items: center"><input id="amcall" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amcall" style="font-size: 14px; font-weight: 800">Select all fund houses</label></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E5E7EB"><div style="display: flex; gap: 8px; align-items: center"><input id="amc0" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc0" style="font-size: 13px">PPFAS MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc1" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc1" style="font-size: 13px">Nippon India MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc2" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc2" style="font-size: 13px">Mirae Asset MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc3" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc3" style="font-size: 13px">HDFC MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc4" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc4" style="font-size: 13px">Axis MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc5" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc5" style="font-size: 13px">ICICI Prudential MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc6" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc6" style="font-size: 13px">SBI MF</label></div><div style="display: flex; gap: 8px; align-items: center"><input id="amc7" type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #111827"><label for="amc7" style="font-size: 13px">Motilal Oswal MF</label></div></div></div>
+<div style="margin-top: auto"><a href="MFCentralQrReady.dc.html" style="height: 52px; border-radius: 12px; background: #1F2937; color: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Generate QR code</a></div></div>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile (from header avatar) · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">49 · Profile (from header avatar)</span>
+  <span class="proto-step"><a href="Deal.dc.html" aria-label="Previous screen: 48 Deal · show interest" title="48 Deal · show interest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="MFDiscover.dc.html" aria-label="Next screen: 50 Invest · Mutual funds" title="50 Invest · Mutual funds"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1180px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative">
+  <div style="padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 14px"><a href="Home.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+      <div style="width: 56px; height: 56px; border-radius: 28px; background: #6E52FA; color: #FFFFFF; font-weight: 600; font-size: 20px; display: flex; align-items: center; justify-content: center">RS</div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 20px; font-weight: 600">Rahul Sharma</span>
+        <span style="font-size: 13px; color: #4F4C4D">+91 98765 43210 · PAN ••234K</span>
+      </div>
+    </div>
+
+    <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px">
+      <div style="width: 44px; height: 44px; border-radius: 22px; background: #F8F5FF; color: #6E52FA; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Ananya Mehta</span><span style="font-size: 12px; color: #4F4C4D">Your RM · next meeting 3 Nov, 11:00 AM</span></div>
+      <a href="Inbox.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 4px">Contact</a>
+    </div>
+
+    <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Connected accounts</h2>
+    <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; padding: 0 16px">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0"><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">12 accounts syncing</span><span style="font-size: 12px; color: #4F4C4D">2 banks · 2 demats · 11 folios · NPS · 3 policies</span></div><span style="font-size: 12px; font-weight: 600; color: #15803D">Active</span></div>
+      <a href="Orders.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #231F20"><span style="flex: 1; font-size: 15px; font-weight: 500">Orders &amp; SIPs</span><span style="font-size: 13px; color: #4F4C4D">4 in progress</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+      <a href="AAConnect.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #231F20"><span style="flex: 1; font-size: 15px; font-weight: 500">Add more accounts</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+      <a href="OtherAssets.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #231F20"><span style="flex: 1; font-size: 15px; font-weight: 500">Manual assets &amp; loans</span><span style="font-size: 13px; color: #4F4C4D">2</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+    </div>
+
+    <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Data-sharing consent</h2>
+    <div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 600">Wealth management</span><span style="font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #D1FAE5; color: #064E3B">ACTIVE</span></div>
+      <span style="font-size: 13px; line-height: 1.5; color: #4F4C4D">Given via Finvu Account Aggregator · 27 Oct 2026 · valid till 27 Oct 2027 · refreshes daily</span>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #DADADF; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500; color: #231F20">Pause</button>
+        <button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #FCA5A5; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500; color: #991B1B">Revoke</button>
+      </div>
+    </div>
+
+    <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Settings</h2>
+    <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; padding: 0 16px">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0"><label for="faceid" style="flex: 1; font-size: 15px; font-weight: 500">Face ID &amp; app PIN</label><input id="faceid" type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #6E52FA"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F0F0F3"><label for="digest" style="flex: 1; font-size: 15px; font-weight: 500">Morning digest at 8:00 AM</label><input id="digest" type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #6E52FA"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F0F0F3"><label for="hide" style="flex: 1; font-size: 15px; font-weight: 500">Hide balances on open</label><input id="hide" type="checkbox" style="width: 22px; height: 22px; margin: 0; accent-color: #6E52FA"></div>
+      <a href="PersonaResult.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #231F20"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Investor profile</span><span style="font-size: 12px; color: #4F4C4D">Moderately aggressive · Legacy builder</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+      <a href="#" style="display: flex; align-items: center; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #231F20; font-size: 15px; font-weight: 500">Nominees &amp; documents</a>
+      <a href="Main.dc.html" style="display: flex; align-items: center; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #991B1B; font-size: 15px; font-weight: 500">Log out</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 62px; box-sizing: border-box; padding: 8px; background: rgba(244, 244, 244, 0.94); border: 1px solid #FFFFFF; border-radius: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>Portfolio</a><a href="Explore.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>Explore</a><a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>Inbox</a></nav>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

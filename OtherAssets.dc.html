@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add other assets · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">28 · Add other assets</span>
+  <span class="proto-step"><a href="CreditScore.dc.html" aria-label="Previous screen: 27 Credit score result" title="27 Credit score result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PersonaIntro.dc.html" aria-label="Next screen: IP1 Investor profile · intro" title="IP1 Investor profile · intro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1040px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 24px 24px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="CreditScore.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <a href="PersonaIntro.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 12px 4px">Skip</a>
+  </div>
+
+  <h1 style="margin: 16px 0 6px; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.5px">Complete the picture</h1>
+  <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">Add what we can't sync automatically, so your net worth is real.</p>
+
+  <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <a href="#" style="height: 84px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"></path></svg>
+      <span style="font-size: 13px; font-weight: 500">Real estate</span>
+    </a>
+    <a href="#" style="height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12l3 5H3zM8 14v5M16 14v5"></path></svg>
+      <span style="font-size: 13px; font-weight: 500">Gold</span>
+    </a>
+    <a href="#" style="height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M4 10h16"></path></svg>
+      <span style="font-size: 13px; font-weight: 500">EPF / PPF</span>
+    </a>
+    <a href="#" style="height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+      <span style="font-size: 13px; font-weight: 500">Insurance</span>
+    </a>
+    <a href="#" style="height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      <span style="font-size: 13px; font-weight: 500">Unlisted / PE</span>
+    </a>
+    <a href="#" style="height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>
+      <span style="font-size: 13px; font-weight: 500">Loan / other</span>
+    </a>
+  </div>
+
+  <div style="margin-top: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 16px; font-weight: 600">Add a property</div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="ptype" style="font-size: 13px; font-weight: 500; color: #4F4C4D">Type</label>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; height: 40px; border-radius: 10px; border: 2px solid #6E52FA; background: #F8F5FF; font-family: inherit; font-size: 13px; font-weight: 500; color: #6E52FA">Residential</button>
+        <button style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #DADADF; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #4F4C4D">Commercial</button>
+        <button id="ptype" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #DADADF; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 500; color: #4F4C4D">Land</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="pname" style="font-size: 13px; font-weight: 500; color: #4F4C4D">Name &amp; city</label>
+      <input id="pname" value="3BHK, Powai, Mumbai" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DADADF; font-family: inherit; font-size: 15px; font-weight: 500; color: #231F20; box-sizing: border-box">
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="pbuy" style="font-size: 13px; font-weight: 500; color: #4F4C4D">Bought for</label>
+        <input id="pbuy" value="₹1.40 Cr" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DADADF; font-family: inherit; font-size: 15px; font-weight: 500; color: #231F20; box-sizing: border-box; min-width: 0">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="pnow" style="font-size: 13px; font-weight: 500; color: #4F4C4D">Worth today</label>
+        <input id="pnow" value="₹2.10 Cr" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DADADF; font-family: inherit; font-size: 15px; font-weight: 500; color: #231F20; box-sizing: border-box; min-width: 0">
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="ploan" style="font-size: 13px; font-weight: 500; color: #4F4C4D">Home loan on this property</label>
+      <input id="ploan" value="HDFC home loan ••8812 · ₹47.4 L" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DADADF; font-family: inherit; font-size: 15px; font-weight: 500; color: #231F20; box-sizing: border-box">
+    </div>
+  </div>
+
+  <a href="PersonaIntro.dc.html" style="margin-top: auto; height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Save &amp; continue</a>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

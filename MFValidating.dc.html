@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating QR · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">12 · Validating QR</span>
+  <span class="proto-step"><a href="MFUploadQr.dc.html" aria-label="Previous screen: 11 Upload QR" title="11 Upload QR"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="MFVerified.dc.html" aria-label="Next screen: 13 QR verified · turn on auto-tracking" title="13 QR verified · turn on auto-tracking"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Figtree, system-ui, sans-serif; background: #FFFFFF; color: #231F20; padding: 16px 24px 36px; display: flex; flex-direction: column; gap: 16px; font-variant-numeric: tabular-nums; overflow: hidden">
+<div style="display: flex; justify-content: flex-end"><a href="PersonaIntro.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 12px 4px">Skip</a></div>
+<a href="MFVerified.dc.html" aria-label="Validation in progress, continue" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-decoration: none; color: #231F20; text-align: center">
+<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" style="animation: spin 0.9s linear infinite"><circle cx="36" cy="36" r="30" fill="none" stroke="#F8F5FF" stroke-width="7"></circle><path d="M36 6 A30 30 0 0 1 66 36" fill="none" stroke="#6E52FA" stroke-width="7" stroke-linecap="round"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 600">Checking your QR code</span><span style="font-size: 15px; color: #4F4C4D">Verifying it with MFCentral…</span></div></a>
+<a href="MFVerified.dc.html" ref="{{ setAuto }}" aria-hidden="true" tabindex="-1" style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0">Next</a>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  componentDidMount() { this.timer = setTimeout(() => { if (this.autoEl) this.autoEl.click(); }, 2000); }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() { return { setAuto: (el) => { this.autoEl = el; } }; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

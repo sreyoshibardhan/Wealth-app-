@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details from Pocketful KYC · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">P2 · Details from Pocketful KYC</span>
+  <span class="proto-step"><a href="PocketfulAuth.dc.html" aria-label="Previous screen: P1 Log in with Pocketful" title="P1 Log in with Pocketful"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="AAConnect.dc.html" aria-label="Next screen: 06 Choose what to track" title="06 Choose what to track"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; padding: 24px 24px 40px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE">
+    <img src="assets/pocketful-logo.png" alt="" style="width: 24px; height: 24px; border-radius: 6px">
+    <span style="font-size: 12px; font-weight: 600; color: #4F4C4D">Signed in with Pocketful</span>
+  </div>
+  <a href="PersonaIntro.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 12px 4px">Skip</a>
+  </div>
+
+  <h1 style="margin: 20px 0 8px; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.5px">Welcome, Rahul</h1>
+  <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">We've pulled your details from your Pocketful KYC. Please check they're right.</p>
+
+  <div style="margin-top: 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; padding: 2px 16px">
+    <div style="display: flex; justify-content: space-between; padding: 13px 0"><span style="font-size: 14px; color: #4F4C4D">Name</span><span style="font-size: 14px; font-weight: 600">Rahul Sharma</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 14px; color: #4F4C4D">PAN</span><span style="font-size: 14px; font-weight: 600">ABCPS••34K</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 14px; color: #4F4C4D">Date of birth</span><span style="font-size: 14px; font-weight: 600">14 Mar 1986</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 14px; color: #4F4C4D">Mobile</span><span style="font-size: 14px; font-weight: 600">+91 98765 43210</span></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 14px; color: #4F4C4D">Email</span><span style="font-size: 14px; font-weight: 600">rahul.sharma@email.com</span></div>
+  </div>
+  <div style="margin-top: 8px; display: flex; gap: 6px; align-items: center">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+    <span style="font-size: 12px; font-weight: 500; color: #15803D">KYC verified · no documents needed</span>
+  </div>
+
+  <div style="margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: #F8F5FF; display: flex; gap: 12px; align-items: center">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E52FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg>
+    <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #2A1466">Your Pocketful demat is already in</span><span style="font-size: 13px; color: #231F20">Stocks and ETFs held with Pocketful sync automatically.</span></div>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <a href="AAConnect.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Looks right, continue</a>
+    <a href="#" style="height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; text-decoration: none">Something's wrong? Update in Pocketful</a>
+  </div>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>
