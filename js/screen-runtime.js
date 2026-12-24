@@ -288,11 +288,55 @@
     window.addEventListener('resize', fit);
   }
 
+  /*
+   * Journey stage. The design has separate screens for the same place at different moments
+   * (first visit, plan ready, plan approved). The prototype remembers the stage on this device and
+   * sends shared links (Portfolio, Net worth, Goals) to the screen that matches it.
+   */
+  var STAGE_KEY = 'pocketful-proto-stage';
+  var ROUTES = {
+    'new': {
+      'Home.dc.html': 'HomeStart.dc.html', 'HomeReady.dc.html': 'HomeStart.dc.html',
+      'Goals.dc.html': 'PersonaGate.dc.html', 'GoalDetail.dc.html': 'PersonaGate.dc.html',
+      'PortfolioCheck.dc.html': 'PersonaGate.dc.html', 'GoalApprove.dc.html': 'PersonaGate.dc.html'
+    },
+    'sent': {
+      'Home.dc.html': 'HomeReady.dc.html', 'HomeStart.dc.html': 'HomeReady.dc.html',
+      'Goals.dc.html': 'HomeReady.dc.html', 'GoalDetail.dc.html': 'HomeReady.dc.html'
+    },
+    'approved': {
+      'HomeStart.dc.html': 'Home.dc.html', 'HomeReady.dc.html': 'Home.dc.html', 'PersonaGate.dc.html': 'Goals.dc.html'
+    }
+  };
+  var SETS = { 'Main.dc.html': 'new', 'PlanSent.dc.html': 'sent', 'GoalStatus.dc.html': 'approved' };
+
+  function getStage() { try { return localStorage.getItem(STAGE_KEY); } catch (e) { return null; } }
+  function setStage(s) { try { if (s) localStorage.setItem(STAGE_KEY, s); else localStorage.removeItem(STAGE_KEY); } catch (e) {} }
+
+  function initStage() {
+    var page = (location.pathname.split('/').pop() || '').split('?')[0];
+    var asked = new URLSearchParams(location.search).get('stage');
+    if (asked) setStage(asked === 'reset' ? null : asked);
+    if (SETS[page]) setStage(SETS[page]);
+    if (page === 'HomeStart.dc.html' && !getStage()) setStage('new');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('#screen-root a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href');
+      var map = ROUTES[getStage()];
+      if (map && map[href]) {
+        e.preventDefault();
+        location.href = map[href];
+      }
+    }, true);
+  }
+
   window.DCLogic = DCLogic;
   window.DCScreen = {
     mount: function (Component, props) {
       var root = document.getElementById('screen-root');
       var template = document.getElementById('screen-template');
+      initStage();
       var screen = new Screen(Component, props || {}, root, template);
       screen.mount();
       fitToViewport(root, parseInt(root.getAttribute('data-width') || '390', 10));

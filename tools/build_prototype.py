@@ -172,10 +172,11 @@ def index_page(secs, boards, thumbs, first):
   <h1>Clickable prototype of the client app</h1>
   <p class="ix-lede">Every screen from the Phase 1 design canvas, linked the way the flow works: sign-up, account linking, the first visit and the plan built with your RM, the portfolio tabs, goals and portfolio health, and buying and selling mutual funds, PMS and AIF. These are designed screens with sample data. Nothing here is live.</p>
   <div class="ix-actions">
-    <a class="ix-btn" href="{first}">Start from the welcome screen {ARROW_R}</a>
-    <a class="ix-btn alt" href="Home.dc.html">Jump to the portfolio home</a>
+    <a class="ix-btn" href="{first}?stage=reset">Start from the welcome screen {ARROW_R}</a>
+    <a class="ix-btn alt" href="HomeStart.dc.html?stage=new">Skip to the first visit</a>
+    <a class="ix-btn alt" href="Home.dc.html?stage=approved">See a client with a plan</a>
   </div>
-  <div class="ix-meta">{total} screens in {len(secs)} sections. Best viewed on a phone, or in a desktop browser.</div>
+  <div class="ix-meta">{total} screens in {len(secs)} sections. The prototype remembers where you are in the journey on this device, so Portfolio and Goals open the right screen for that moment. Start from the welcome screen to begin again.</div>
   <nav class="ix-toc" aria-label="Sections">{"".join(toc)}</nav>
   {"".join(parts)}
   <footer class="ix-foot">Built from the "Wealth App — Client Mobile Flow" design canvas. Screens use sample figures; fees, tax lines, product names, investor-profile questions and scoring are placeholders for compliance to confirm. Use the arrows at the top of each screen to step through in order, or tap inside the screen to follow the flow.</footer>

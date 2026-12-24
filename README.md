@@ -4,7 +4,7 @@ A clickable prototype of the Pocketful Wealth client mobile app, built from the 
 "Wealth App — Client Mobile Flow" design canvas. These are designed screens with sample data; nothing here
 is a live product.
 
-What's in it: 81 screens in 9 sections:
+What's in it: 82 screens in 9 sections:
 
 - sign-up and log in, including log in with a Pocketful account;
 - linking mutual funds through MFCentral QR;
@@ -18,6 +18,8 @@ What's in it: 81 screens in 9 sections:
 `index.html` lists every screen. Each screen has a small bar on top with **All screens** and previous / next
 arrows that step through the screens in canvas order. Tap inside a screen to follow the flow the way a
 client would.
+
+The prototype remembers where the client is in the journey (before a plan, plan ready, plan approved) on this device, so shared buttons like Portfolio and the Goals tab open the screen that fits that moment. "Start from the welcome screen" on the index begins again.
 
 ## Deploy on Vercel
 
