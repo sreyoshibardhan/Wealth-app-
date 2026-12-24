@@ -170,7 +170,7 @@ def index_page(secs, boards, thumbs, first):
     <div class="ix-brand">Pocketful Wealth<small>Client mobile app · Phase 1 design</small></div>
   </header>
   <h1>Clickable prototype of the client app</h1>
-  <p class="ix-lede">Every screen from the Phase 1 design canvas, linked the way the flow works: sign-up, account linking, the investor profile, the portfolio tabs, and buying and selling mutual funds, PMS and AIF. These are designed screens with sample data. Nothing here is live.</p>
+  <p class="ix-lede">Every screen from the Phase 1 design canvas, linked the way the flow works: sign-up, account linking, the first visit and the plan built with your RM, the portfolio tabs, goals and portfolio health, and buying and selling mutual funds, PMS and AIF. These are designed screens with sample data. Nothing here is live.</p>
   <div class="ix-actions">
     <a class="ix-btn" href="{first}">Start from the welcome screen {ARROW_R}</a>
     <a class="ix-btn alt" href="Home.dc.html">Jump to the portfolio home</a>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a goal · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">G3 · Add a goal</span>
+  <span class="proto-step"><a href="GoalDetail.dc.html" aria-label="Previous screen: G2 Goal detail · what-if" title="G2 Goal detail · what-if"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PortfolioCheck.dc.html" aria-label="Next screen: PC1 Portfolio health" title="PC1 Portfolio health"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1200px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <a href="Goals.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+  </a>
+
+  <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">Add a goal</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">What's the new goal?</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">We suggest an amount and a date you can change. Ananya then fits it into your plan.</p>
+  </div>
+
+  <div role="radiogroup" aria-label="Goal type" style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ types }}" as="t" hint-placeholder-count="8">
+      <button type="button" role="radio" aria-checked="{{ t.checked }}" onClick="{{ t.pick }}" style="{{ t.tile }}">
+        <span style="{{ t.iconBox }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E52FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0">
+          <span style="font-size: 13px; font-weight: 500; line-height: 1.25">{{ t.label }}</span>
+          <span style="{{ t.tagStyle }}">{{ t.tag }}</span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px">
+    <label for="goal-name" style="font-size: 13px; font-weight: 500; color: #4F4C4D">Goal name</label>
+    <input id="goal-name" value="{{ name }}" onChange="{{ onName }}" maxlength="40" placeholder="Name your goal" style="height: 54px; padding: 0 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DADADF; font-family: inherit; font-weight: 500; font-size: 16px; color: #231F20; box-sizing: border-box">
+  </div>
+
+  <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+    <label for="goal-target" style="font-size: 13px; font-weight: 500; color: #4F4C4D">How much will it cost?</label>
+    <div style="height: 54px; padding: 0 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DADADF; display: flex; align-items: center; gap: 6px; box-sizing: border-box">
+      <span aria-hidden="true" style="font-size: 16px; font-weight: 500; color: #757373">₹</span>
+      <input id="goal-target" inputmode="numeric" value="{{ targetText }}" onChange="{{ onTarget }}" style="flex: 1; min-width: 0; height: 50px; border: 0; padding: 0; background: transparent; font-family: inherit; font-weight: 500; font-size: 16px; color: #231F20; outline-offset: 4px">
+      <span style="font-size: 13px; color: #757373">{{ targetWords }}</span>
+    </div>
+    <div role="radiogroup" aria-label="This amount is in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ money }}" as="o" hint-placeholder-count="2">
+        <button type="button" role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; display: flex; align-items: center; gap: 12px">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+      <span id="years-label" style="font-size: 16px; font-weight: 600">When do you need it?</span>
+      <span style="font-size: 13px; color: #4F4C4D">{{ yearsHelp }}</span>
+    </div>
+    <div role="group" aria-labelledby="years-label" style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid #DADADF">
+      <button type="button" aria-label="One year sooner" onClick="{{ sooner }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F4F4F4; font-family: inherit; font-size: 20px; color: #231F20; cursor: pointer">−</button>
+      <span aria-live="polite" style="min-width: 48px; text-align: center; font-size: 17px; font-weight: 600">{{ yearLabel }}</span>
+      <button type="button" aria-label="One year later" onClick="{{ later }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F4F4F4; font-family: inherit; font-size: 20px; color: #231F20; cursor: pointer">+</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ showInflation }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top: 20px; display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+        <span id="infl-label" style="font-size: 16px; font-weight: 600">Yearly price rise</span>
+        <span style="font-size: 13px; line-height: 1.4; color: #4F4C4D">{{ inflHelp }}</span>
+      </div>
+      <div role="group" aria-labelledby="infl-label" style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid #DADADF">
+        <button type="button" aria-label="Lower" onClick="{{ inflDown }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F4F4F4; font-family: inherit; font-size: 20px; color: #231F20; cursor: pointer">−</button>
+        <span aria-live="polite" style="min-width: 48px; text-align: center; font-size: 17px; font-weight: 600">{{ inflText }}</span>
+        <button type="button" aria-label="Higher" onClick="{{ inflUp }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F4F4F4; font-family: inherit; font-size: 20px; color: #231F20; cursor: pointer">+</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: #F8F5FF; border: 1px solid #E4DCFF; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 13px; color: #4F4C4D">{{ costLead }}</span>
+    <span aria-live="polite" style="font-size: 22px; font-weight: 600">{{ futureText }}</span>
+  </div>
+  <p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #4F4C4D">It goes to the bottom of your list; reorder any time from Goals. Ananya sees it straight away and adds it to your plan at your next review, or sooner if you ask.</p>
+
+  <a href="{{ ctaHref }}" aria-disabled="{{ ctaDisabled }}" style="{{ ctaStyle }}">Add goal</a>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { type: 'home', name: 'New home', target: 15000000, today: true, years: 5, infl: 6 };
+  }
+  renderVals() {
+    const T = [
+      { id: 'edu', label: "Children's education", tag: 'Already set up', d: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5', name: "Children's education", target: 8000000, years: 8, infl: 8 },
+      { id: 'retire', label: 'Retirement', tag: 'Already set up', d: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4', name: 'Retirement', target: 30000000, years: 19, infl: 6 },
+      { id: 'legacy', label: 'Family wealth', tag: 'Already set up', d: 'M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM17 11a2.5 2.5 0 1 0 0-5M3 20c0-3 3-5 6-5s6 2 6 5M16 15c3 0 5 1.8 5 5', name: 'Family wealth', target: 25000000, years: 24, infl: 6 },
+      { id: 'home', label: 'Home or property', tag: '', d: 'M3 11l9-7 9 7M5 10v10h14V10', name: 'New home', target: 15000000, years: 5, infl: 6 },
+      { id: 'emergency', label: 'Emergency fund', tag: 'Already set up', d: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', name: 'Emergency fund', target: 850000, years: 1, infl: 6 },
+      { id: 'big', label: 'Travel or a big buy', tag: '', d: 'M2 16l20-8-8 12-2-6z', name: 'Family holiday', target: 1000000, years: 2, infl: 6 },
+      { id: 'biz', label: 'Start a business', tag: '', d: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16', name: 'Business', target: 5000000, years: 5, infl: 6 },
+      { id: 'custom', label: 'Something else', tag: '', d: 'M12 5v14M5 12h14', name: '', target: 1000000, years: 5, infl: 6 }
+    ];
+    const s = this.state;
+    const TILE = 'min-height: 64px; border-radius: 14px; display: flex; align-items: center; gap: 10px; font-family: inherit; color: #231F20; cursor: pointer; box-sizing: border-box; ';
+    const types = T.map((t) => {
+      const on = s.type === t.id;
+      return {
+        label: t.label, d: t.d, tag: t.tag || ' ',
+        tagStyle: 'font-size: 11px; line-height: 1.2; color: ' + (t.tag === 'From your profile' ? '#6E52FA; font-weight: 600' : '#757373'),
+        checked: on ? 'true' : 'false',
+        tile: TILE + (on ? 'padding: 9px; border: 2px solid #6E52FA; background: #F8F5FF' : 'padding: 10px; border: 1px solid #E8E8EE; background: #FFFFFF'),
+        iconBox: 'width: 32px; height: 32px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; background: ' + (on ? '#FFFFFF' : '#F8F5FF'),
+        pick: () => this.setState({ type: t.id, name: t.name, target: t.target, years: t.years, infl: t.infl, today: true })
+      };
+    });
+    const CHIP = 'height: 44px; border-radius: 12px; box-sizing: border-box; font-family: inherit; font-size: 14px; font-weight: 500; color: #231F20; cursor: pointer; ';
+    const chip = (on) => CHIP + (on ? 'border: 2px solid #6E52FA; background: #F8F5FF' : 'border: 1px solid #DADADF; background: #FFFFFF');
+    const money = [{ v: true, label: "In today's money" }, { v: false, label: 'In future rupees' }].map((o) => ({
+      label: o.label, checked: s.today === o.v ? 'true' : 'false', style: chip(s.today === o.v), pick: () => this.setState({ today: o.v })
+    }));
+    const target = Number(s.target) || 0;
+    const words = (n) => n >= 1e7 ? (n / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' Cr' : n >= 1e5 ? (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' L' : '';
+    const short = (n) => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : '₹' + (n / 1e5).toFixed(1) + ' L';
+    const year = 2026 + s.years;
+    const future = s.today ? target * Math.pow(1 + s.infl / 100, s.years) : target;
+    const ok = String(s.name || '').trim().length > 0 && target >= 10000;
+    const CTA = 'margin-top: 24px; height: 54px; border-radius: 12px; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none';
+    return {
+      types: types, money: money,
+      name: s.name,
+      onName: (e) => this.setState({ name: String(e.target.value || '').slice(0, 40) }),
+      targetText: target ? target.toLocaleString('en-IN') : '',
+      targetWords: words(target),
+      onTarget: (e) => this.setState({ target: Math.min(10000000000, Number(String(e.target.value || '').replace(/\D/g, '')) || 0) }),
+      yearLabel: String(year),
+      yearsHelp: s.years === 1 ? 'In 1 year' : 'In ' + s.years + ' years',
+      sooner: () => this.setState({ years: Math.max(1, s.years - 1) }),
+      later: () => this.setState({ years: Math.min(40, s.years + 1) }),
+      showInflation: s.today,
+      inflText: s.infl + '%',
+      inflHelp: s.type === 'edu' ? 'Fees usually rise faster than other prices.' : 'We use 6% for most goals. Change it if you expect more or less.',
+      inflDown: () => this.setState({ infl: Math.max(0, s.infl - 1) }),
+      inflUp: () => this.setState({ infl: Math.min(15, s.infl + 1) }),
+      costLead: s.today ? 'With prices rising, in ' + year + ' this will cost about' : 'You\u2019ll need, in ' + year,
+      futureText: short(future),
+      ctaHref: ok ? 'Goals.dc.html' : '#',
+      ctaDisabled: ok ? 'false' : 'true',
+      ctaStyle: CTA + (ok ? '; background: #0C0C0C; color: #FFFFFF' : '; background: #E5E5E8; color: #757373; pointer-events: none')
+    };
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

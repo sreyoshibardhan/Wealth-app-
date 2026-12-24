@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ananya&#x27;s plan · review &amp; approve · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">IP8 · Ananya&#x27;s plan · review &amp; approve</span>
+  <span class="proto-step"><a href="PlanSent.dc.html" aria-label="Previous screen: IP7 Sent to Ananya" title="IP7 Sent to Ananya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="GoalStatus.dc.html" aria-label="Next screen: IP9 Plan approved" title="IP9 Plan approved"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 2630px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="Home.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <a href="Inbox.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 12px 4px">Ask Ananya</a>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">Your plan from Ananya</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">₹1,00,000 a month for your 3 goals</h1>
+  </div>
+
+  <div style="padding: 16px; border-radius: 16px; background: #F8F5FF; border: 1px solid #E4DCFF; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 18px; background: #FFFFFF; color: #6E52FA; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Ananya Mehta</span><span style="font-size: 12px; color: #4F4C4D">Your RM · after your call on 29 Oct</span></span></div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.55">"As we discussed: family wealth stays first, education gets more while there's time, and we bring small caps and gold back towards your range. The only sales are ₹13 L, and all of it is reinvested."</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div style="padding: 12px; border-radius: 14px; background: #F4F4F4; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Each month</span><span style="font-size: 15px; font-weight: 600">₹1,00,000</span><span style="font-size: 11px; color: #4F4C4D">+₹35,000</span></div>
+    <div style="padding: 12px; border-radius: 14px; background: #F4F4F4; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Moved once</span><span style="font-size: 15px; font-weight: 600">₹13 L</span><span style="font-size: 11px; color: #4F4C4D">sold, reinvested</span></div>
+    <div style="padding: 12px; border-radius: 14px; background: #F4F4F4; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Est. tax</span><span style="font-size: 15px; font-weight: 600">₹[calc]</span><span style="font-size: 11px; color: #4F4C4D">exit load nil</span></div>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Your goals with this plan</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px; font-weight: 600">1 · Family wealth</span><span style="font-size: 14px"><span style="color: #757373">85% →</span> <strong>90%</strong></span></div>
+      <div aria-hidden="true" style="position: relative; height: 8px; border-radius: 4px; background: #F0F0F3"><div style="width: 90%; height: 8px; border-radius: 4px; background: #6E52FA"></div><span style="position: absolute; top: -3px; left: 85%; width: 2px; height: 14px; background: #231F20"></span></div>
+      <span style="font-size: 12px; color: #757373">₹15,000 a month, was ₹10,000 · by 2050</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #F0F0F3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px; font-weight: 600">2 · Retirement</span><span style="font-size: 14px"><span style="color: #757373">91% →</span> <strong>95%</strong></span></div>
+      <div aria-hidden="true" style="position: relative; height: 8px; border-radius: 4px; background: #F0F0F3"><div style="width: 95%; height: 8px; border-radius: 4px; background: #6E52FA"></div><span style="position: absolute; top: -3px; left: 91%; width: 2px; height: 14px; background: #231F20"></span></div>
+      <span style="font-size: 12px; color: #757373">₹35,000 a month, was ₹30,000 · by 2045</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #F0F0F3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px; font-weight: 600">3 · Children's education</span><span style="font-size: 14px"><span style="color: #757373">67% →</span> <strong>91%</strong></span></div>
+      <div aria-hidden="true" style="position: relative; height: 8px; border-radius: 4px; background: #F0F0F3"><div style="width: 91%; height: 8px; border-radius: 4px; background: #6E52FA"></div><span style="position: absolute; top: -3px; left: 67%; width: 2px; height: 14px; background: #231F20"></span></div>
+      <span style="font-size: 12px; color: #757373">₹50,000 a month, was ₹25,000 · by 2034</span>
+    </div>
+    <p style="margin: 0; padding: 10px 0 14px; border-top: 1px solid #F0F0F3; font-size: 12px; line-height: 1.45; color: #757373">The black mark shows where each goal stands today. Raising these SIPs 5% a year would take all three to 98% or more; Ananya will bring it up in January.</p>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Fixes to your mix</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px; font-weight: 600">Small caps</span><span style="font-size: 14px"><span style="color: #B4480F">24%</span> → <strong>16%</strong> <span style="font-size: 12px; color: #757373">of equity</span></span></div>
+      <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Move ₹5 L from Nippon India Small Cap to Parag Parikh Flexi Cap, and pause the small-cap SIP.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid #F0F0F3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px; font-weight: 600">Gold</span><span style="font-size: 14px"><span style="color: #B4480F">1%</span> → <strong>4%</strong></span></div>
+      <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Move ₹8 L from Axis Bluechip into SBI Gold Fund. Axis overlaps your ICICI Pru Bluechip, so trimming it costs you little.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid #F0F0F3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px; font-weight: 600">Equity</span><span style="font-size: 14px"><span style="color: #B4480F">75%</span> → <strong>72%</strong></span></div>
+      <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Keeps moving towards 60–70% as most new money goes into debt and gold.</span>
+    </div>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">On Pocketful · approved here</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #F8F5FF; color: #6E52FA; flex: none; margin-top: 2px">RAISE SIP</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">HDFC Index Fund Nifty 50</span><span style="font-size: 12px; color: #757373">Retirement · was ₹15,000</span></span><span style="font-size: 14px; font-weight: 600">₹20,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #F8F5FF; color: #6E52FA; flex: none; margin-top: 2px">RAISE SIP</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">HDFC Mid Cap Opportunities</span><span style="font-size: 12px; color: #757373">Education · was ₹10,000</span></span><span style="font-size: 14px; font-weight: 600">₹15,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #E8F6EC; color: #15803D; flex: none; margin-top: 2px">NEW SIP</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">SBI Short Term Debt</span><span style="font-size: 12px; color: #757373">Education · from 5 Nov</span></span><span style="font-size: 14px; font-weight: 600">₹20,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #E8F6EC; color: #15803D; flex: none; margin-top: 2px">NEW SIP</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Parag Parikh Flexi Cap</span><span style="font-size: 12px; color: #757373">Family wealth · from 5 Nov</span></span><span style="font-size: 14px; font-weight: 600">₹10,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #E8F6EC; color: #15803D; flex: none; margin-top: 2px">NEW SIP</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">SBI Gold Fund</span><span style="font-size: 12px; color: #757373">Family wealth · from 5 Nov</span></span><span style="font-size: 14px; font-weight: 600">₹5,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #F4F4F4; color: #4F4C4D; flex: none; margin-top: 2px">BUY</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Parag Parikh Flexi Cap</span><span style="font-size: 12px; color: #757373">Once your Groww sale reaches your bank</span></span><span style="font-size: 14px; font-weight: 600">₹5,00,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #F4F4F4; color: #4F4C4D; flex: none; margin-top: 2px">BUY</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">SBI Gold Fund</span><span style="font-size: 12px; color: #757373">Once your Axis sale reaches your bank</span></span><span style="font-size: 14px; font-weight: 600">₹8,00,000</span></div>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">You do these in other apps</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #FEF1E8; color: #B4480F; flex: none; margin-top: 2px">SELL</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Nippon India Small Cap</span><span style="font-size: 12px; color: #757373">In the Groww app</span></span><span style="font-size: 14px; font-weight: 600">₹5,00,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #FEF1E8; color: #B4480F; flex: none; margin-top: 2px">PAUSE SIP</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Nippon India Small Cap</span><span style="font-size: 12px; color: #757373">In the Groww app</span></span><span style="font-size: 14px; font-weight: 600">₹10,000</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="font-size: 10px; font-weight: 600; padding: 3px 0; width: 64px; text-align: center; box-sizing: border-box; border-radius: 6px; background: #FEF1E8; color: #B4480F; flex: none; margin-top: 2px">SELL</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Axis Bluechip</span><span style="font-size: 12px; color: #757373">On the Axis Mutual Fund website</span></span><span style="font-size: 14px; font-weight: 600">₹8,00,000</span></div>
+    <p style="margin: 0; padding: 10px 0 14px; border-top: 1px solid #F0F0F3; font-size: 12px; line-height: 1.45; color: #757373">We'll remind you and pick these up at your next sync. Your Parag Parikh Flexi Cap SIP (₹15,000) and Zerodha Coin SIP (₹15,000) stay as they are.</p>
+  </div>
+
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{ showEarmarks }}" onClick="{{ toggleEarmarks }}" style="min-height: 52px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; color: #231F20; cursor: pointer; text-align: left"><span style="font-size: 14px; font-weight: 600">Which investments count towards each goal</span><span aria-hidden="true" style="font-size: 18px; color: #757373">{{ earmarkIcon }}</span></button>
+    <sc-if value="{{ showEarmarks }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; padding-bottom: 12px">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">Family wealth</span><span style="font-size: 12px; line-height: 1.4; color: #757373">Stocks (₹46.4 L), Nippon India Small Cap, Nasdaq 100 FoF</span></span><span style="font-size: 13px; font-weight: 600">₹74.6 L</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">Retirement</span><span style="font-size: 12px; line-height: 1.4; color: #757373">NPS, Parag Parikh Flexi Cap, both bluechip funds, stocks (₹40 L)</span></span><span style="font-size: 13px; font-weight: 600">₹1.04 Cr</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">Children's education</span><span style="font-size: 12px; line-height: 1.4; color: #757373">Mirae Asset Large &amp; Midcap, HDFC Mid Cap Opportunities</span></span><span style="font-size: 13px; font-weight: 600">₹32.8 L</span></div>
+        <span style="font-size: 12px; line-height: 1.45; color: #757373">Units stay in your folios. You can move them between goals later.</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer">
+    <input type="checkbox" checked="{{ agreed }}" onChange="{{ onAgree }}" style="width: 22px; height: 22px; margin: 0; flex: none; accent-color: #6E52FA">
+    <span style="font-size: 13px; line-height: 1.5">I've discussed this plan with Ananya and read the scheme documents. I understand mutual funds carry market risk.</span>
+  </label>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <a href="{{ ctaHref }}" aria-disabled="{{ ctaDisabled }}" style="{{ ctaStyle }}">Approve with OTP</a>
+    <a href="Inbox.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none">Ask for changes</a>
+    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4F4C4D">Advice by Ananya Mehta, [Entity name], [SEBI registration no.]. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.</p>
+  </div>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { agreed: false, showEarmarks: false }; }
+  renderVals() {
+    const s = this.state;
+    const ok = !!s.agreed;
+    const CTA = 'height: 54px; border-radius: 12px; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none';
+    return {
+      agreed: ok,
+      onAgree: (e) => this.setState({ agreed: !!e.target.checked }),
+      showEarmarks: s.showEarmarks,
+      earmarkIcon: s.showEarmarks ? '−' : '+',
+      toggleEarmarks: () => this.setState({ showEarmarks: !s.showEarmarks }),
+      ctaHref: ok ? 'GoalStatus.dc.html' : '#',
+      ctaDisabled: ok ? 'false' : 'true',
+      ctaStyle: CTA + (ok ? '; background: #0C0C0C; color: #FFFFFF' : '; background: #E5E5E8; color: #757373; pointer-events: none')
+    };
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

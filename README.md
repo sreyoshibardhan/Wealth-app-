@@ -4,13 +4,14 @@ A clickable prototype of the Pocketful Wealth client mobile app, built from the 
 "Wealth App — Client Mobile Flow" design canvas. These are designed screens with sample data; nothing here
 is a live product.
 
-What's in it: 72 screens in 8 sections:
+What's in it: 81 screens in 9 sections:
 
 - sign-up and log in, including log in with a Pocketful account;
 - linking mutual funds through MFCentral QR;
 - Finvu account linking and the credit report;
-- the investor profile (persona);
+- the first visit and the plan: four short steps, sent to the RM, then one plan to review and approve;
 - the portfolio tabs;
+- goals after the plan: tracking, what-if sliders and adding a goal, plus portfolio health;
 - inbox, recommendations, explore and profile;
 - buying and selling mutual funds, PMS and AIF.
 

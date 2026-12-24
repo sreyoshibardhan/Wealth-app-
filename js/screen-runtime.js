@@ -56,7 +56,7 @@
     if (type === 'change') {
       var tag = el.tagName.toLowerCase();
       var inputType = (el.getAttribute('type') || 'text').toLowerCase();
-      var usesChange = tag === 'select' || (tag === 'input' && /^(checkbox|radio|file|range|color)$/.test(inputType));
+      var usesChange = tag === 'select' || (tag === 'input' && /^(checkbox|radio|file)$/.test(inputType));
       return usesChange ? 'change' : 'input';
     }
     if (type === 'doubleclick') return 'dblclick';
