@@ -9,6 +9,8 @@
 <style>
 body{margin:0}
 a{color:#6E52FA}a:hover{color:#5300F4}
+[data-scroll]{scrollbar-width:none}
+[data-scroll]::-webkit-scrollbar{display:none}
 </style>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
@@ -22,71 +24,165 @@ a{color:#6E52FA}a:hover{color:#5300F4}
   <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
 </main>
 <template id="screen-template">
-<div style="width: 390px; height: 1480px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative">
-  <div style="padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 16px">
-    <div style="display: flex; flex-direction: column; gap: 4px">
+<div style="width: 390px; height: 2560px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative; font-variant-numeric: tabular-nums">
+  <div style="padding: 16px 0 110px; display: flex; flex-direction: column; gap: 16px">
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 4px">
       <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.5px">Explore</h1>
-      <span style="font-size: 14px; color: #4F4C4D">Opportunities picked for clients like you</span>
+      <span style="font-size: 14px; color: #4F4C4D">Mutual funds, PMS, AIFs and private deals</span>
     </div>
 
-    <div style="display: flex; gap: 8px; overflow: hidden">
-      <button style="height: 38px; padding: 0 14px; border-radius: 100px; border: 1px solid #6E52FA; box-sizing: border-box; background: #F8F5FF; color: #231F20; font-family: inherit; font-size: 13px; font-weight: 500; flex: none">All</button>
-      <button style="height: 38px; padding: 0 14px; border-radius: 100px; border: 1px solid #DADADF; background: #FFFFFF; color: #231F20; font-family: inherit; font-size: 13px; font-weight: 500; flex: none">Mutual funds</button><button style="height: 38px; padding: 0 14px; border-radius: 100px; border: 1px solid #DADADF; background: #FFFFFF; color: #231F20; font-family: inherit; font-size: 13px; font-weight: 500; flex: none">Private deals</button>
-      <button style="height: 38px; padding: 0 14px; border-radius: 100px; border: 1px solid #DADADF; background: #FFFFFF; color: #231F20; font-family: inherit; font-size: 13px; font-weight: 500; flex: none">AIF &amp; PMS</button>
-      <button style="height: 38px; padding: 0 14px; border-radius: 100px; border: 1px solid #DADADF; background: #FFFFFF; color: #231F20; font-family: inherit; font-size: 13px; font-weight: 500; flex: none">Research</button>
+    <div data-scroll="" role="tablist" aria-label="Show" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+        <button type="button" role="tab" aria-selected="{{ f.selected }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button>
+      </sc-for>
     </div>
 
-    <a href="Deal.dc.html" style="padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.4px; padding: 4px 8px; border-radius: 6px; background: #5300F4; color: #FFFFFF">PRE-IPO</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.4px; padding: 4px 8px; border-radius: 6px; background: #F8F5FF; color: #5300F4">BY INVITATION</span></div>
-      <span style="font-size: 22px; font-weight: 600; line-height: 1.2">[Company name]</span>
-      <span style="font-size: 14px; line-height: 1.5; color: #EAE2FF">[Sector] · [one-line business description]</span>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 12px; border-top: 1px solid #F8F5FF">
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Min ticket</span><span style="font-size: 14px; font-weight: 600">₹[amount]</span></div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Valuation</span><span style="font-size: 14px; font-weight: 600">₹[x] Cr</span></div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Closes</span><span style="font-size: 14px; font-weight: 600">15 Nov</span></div>
+    <sc-if value="{{ show.mf }}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="mf-h" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <h2 id="mf-h" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px">Top mutual funds for you</h2>
+            <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Based on what you hold and your Moderately aggressive profile</span>
+          </div>
+          <a href="MFDiscover.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 2px 0; white-space: nowrap; flex: none">See all</a>
+        </div>
+        <a href="PortfolioCheck.dc.html" style="margin: 0 20px; padding: 10px 12px; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #231F20">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+          <span style="flex: 1; min-width: 0; font-size: 12px; line-height: 1.45">Your ₹2.53 Cr is light on gold and debt and heavy on small caps, so those come first.</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 18l6-6-6-6"></path></svg>
+        </a>
+        <div data-scroll="" role="tablist" aria-label="Fund category" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+            <button type="button" role="tab" aria-selected="{{ c.selected }}" onClick="{{ c.pick }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.dot }}"></span>{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <div style="margin: 0 20px; padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+          <div style="padding: 14px 0 12px; display: flex; flex-direction: column; gap: 6px">
+            <span style="{{ cat.badgeStyle }}">{{ cat.badge }}</span>
+            <span style="font-size: 13px; line-height: 1.5; color: #231F20">{{ cat.note }}</span>
+          </div>
+          <sc-if value="{{ cat.hasPicks }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; justify-content: space-between; padding: 10px 0 4px; border-top: 1px solid #F0F0F3; font-size: 12px; color: #757373"><span>Fund</span><span>3Y returns p.a.</span></div>
+            <sc-for list="{{ funds }}" as="m" hint-placeholder-count="3">
+              <a href="MFFundDetail.dc.html" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #F0F0F3; text-decoration: none; color: #231F20">
+                <span style="width: 28px; height: 28px; border-radius: 14px; background: #F4F4F4; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{ m.rank }}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                  <sc-if value="{{ m.tagged }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 10px; font-weight: 600; letter-spacing: 0.4px; padding: 2px 6px; border-radius: 6px; background: #F8F5FF; color: #6E52FA">{{ m.tag }}</span></sc-if>
+                  <span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{ m.name }}</span>
+                  <span style="font-size: 12px; color: #757373">{{ m.meta }}</span>
+                  <span style="font-size: 12px; line-height: 1.4; color: #4F4C4D">{{ m.why }}</span>
+                </span>
+                <span style="font-size: 16px; font-weight: 600; color: #15803D; padding-top: 4px">{{ m.ret }}</span>
+              </a>
+            </sc-for>
+          </sc-if>
+          <a href="MFDiscover.dc.html" style="padding: 14px 0; border-top: 1px solid #F0F0F3; font-size: 14px; font-weight: 600; text-decoration: none">{{ cat.more }}</a>
+        </div>
+        <p style="margin: 0 20px; font-size: 12px; line-height: 1.45; color: #757373">Picked by our AI from Pocketful's curated fund list. Updated when your holdings change.</p>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ show.pms }}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="pms-h" style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px">
+        <div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <h2 id="pms-h" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px">Discover top PMS</h2>
+            <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">A manager runs a stock portfolio in your name · from ₹50 L</span>
+          </div>
+          <a href="#" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 2px 0; white-space: nowrap; flex: none">See all</a>
+        </div>
+        <div data-scroll="" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px">
+          <sc-for list="{{ pms }}" as="p" hint-placeholder-count="4">
+            <a href="PMSDetail.dc.html" style="width: 264px; flex: none; box-sizing: border-box; padding: 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #231F20">
+              <span style="align-self: flex-start; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 6px; background: #F8F5FF; color: #5300F4">{{ p.style }}</span>
+              <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">{{ p.name }}</span><span style="font-size: 12px; color: #757373">{{ p.manager }}</span></span>
+              <span style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; border-top: 1px solid #F0F0F3">
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">3Y returns</span><span style="font-size: 15px; font-weight: 600">[x]% <span style="font-size: 11px; font-weight: 400; color: #757373">p.a.</span></span></span>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">{{ p.benchLabel }}</span><span style="font-size: 15px; font-weight: 600">[y]%</span></span>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">Minimum</span><span style="font-size: 15px; font-weight: 600">₹50 L</span></span>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">Stocks</span><span style="font-size: 15px; font-weight: 600">{{ p.stocks }}</span></span>
+              </span>
+              <span style="height: 42px; border-radius: 12px; border: 1px solid #6E52FA; color: #6E52FA; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">View strategy</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ show.aif }}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="aif-h" style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px">
+        <div style="padding: 0 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <h2 id="aif-h" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px">Discover AIFs</h2>
+            <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Pooled funds for private credit, unlisted companies and more · from ₹1 Cr</span>
+          </div>
+          <a href="#" style="font-size: 14px; font-weight: 500; text-decoration: none; padding: 2px 0; white-space: nowrap; flex: none">See all</a>
+        </div>
+        <div style="margin: 0 20px; padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+          <sc-for list="{{ aifs }}" as="a" hint-placeholder-count="4">
+            <a href="AIFDetail.dc.html" style="{{ a.rowStyle }}">
+              <span style="width: 40px; height: 40px; border-radius: 12px; background: #F8F5FF; color: #5300F4; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{ a.cat }}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 15px; font-weight: 600">{{ a.name }}</span>
+                <span style="font-size: 12px; color: #757373">{{ a.meta }}</span>
+                <span style="font-size: 12px; color: #4F4C4D">Min ₹1 Cr · {{ a.tenure }}</span>
+              </span>
+              <span style="{{ a.statusStyle }}">{{ a.status }}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ show.help }}" hint-placeholder-val="{{ true }}">
+      <div style="margin: 0 20px; padding: 16px; border-radius: 16px; background: #F8F5FF; border: 1px solid #E4DCFF; display: flex; gap: 12px; align-items: center">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: #FFFFFF; color: #6E52FA; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Not sure if a PMS or AIF suits you?</span><span style="font-size: 12px; line-height: 1.4; color: #4F4C4D">Ananya, your RM, talks you through them first.</span></span>
+        <a href="PlanSent.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 0; flex: none">Book a call</a>
       </div>
-      <span style="height: 46px; border-radius: 12px; background: #231F20; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">View deal</span>
-    </a>
+    </sc-if>
 
-    <div style="display: flex; justify-content: space-between; align-items: baseline">
-      <h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Mutual funds</h2>
-      <a href="MFDiscover.dc.html" style="font-size: 14px; font-weight: 500; text-decoration: none">See all</a>
-    </div>
-    <a href="MFBuyFund.dc.html" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; text-decoration: none; color: #231F20; display: flex; gap: 12px; align-items: center"><div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 600; color: #6E52FA; letter-spacing: 0.4px">FILLS A GAP IN YOUR PORTFOLIO</span><span style="font-size: 15px; font-weight: 600">HDFC Index Fund Nifty 50</span><span style="font-size: 12px; color: #4F4C4D">Large cap index · 3Y 13.8% p.a.</span></div><span style="height: 36px; padding: 0 14px; border-radius: 10px; background: #0C0C0C; color: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center">Invest</span></a>
+    <sc-if value="{{ show.deals }}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="deal-h" style="display: flex; flex-direction: column; gap: 12px; padding: 8px 20px 0">
+        <h2 id="deal-h" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px">Private deals</h2>
+        <a href="Deal.dc.html" style="padding: 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; color: #231F20; text-decoration: none; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.4px; padding: 4px 8px; border-radius: 6px; background: #5300F4; color: #FFFFFF">PRE-IPO</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.4px; padding: 4px 8px; border-radius: 6px; background: #F8F5FF; color: #5300F4">BY INVITATION</span></div>
+          <span style="font-size: 22px; font-weight: 600; line-height: 1.2">[Company name]</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #4F4C4D">[Sector] · [one-line business description]</span>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 12px; border-top: 1px solid #F0F0F3">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Min ticket</span><span style="font-size: 14px; font-weight: 600">₹[amount]</span></div>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Valuation</span><span style="font-size: 14px; font-weight: 600">₹[x] Cr</span></div>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4C4D">Closes</span><span style="font-size: 14px; font-weight: 600">15 Nov</span></div>
+          </div>
+          <span style="height: 46px; border-radius: 12px; background: #231F20; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">View deal</span>
+        </a>
+      </section>
+    </sc-if>
 
-    <div style="display: flex; justify-content: space-between; align-items: baseline">
-      <h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">AIF &amp; PMS</h2>
-      <a href="#" style="font-size: 14px; font-weight: 500; text-decoration: none">See all</a>
-    </div>
-    <div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px">
-      <div style="display: flex; justify-content: space-between; gap: 10px"><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">[AIF name]</span><span style="font-size: 12px; color: #4F4C4D">Category II AIF · Private credit</span></div><span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #F8F5FF; color: #6E52FA; align-self: flex-start">NEW</span></div>
-      <div style="display: flex; gap: 16px"><span style="font-size: 13px; color: #4F4C4D">Min <strong style="color: #231F20">₹1 Cr</strong></span><span style="font-size: 13px; color: #4F4C4D">Tenure <strong style="color: #231F20">[x] yrs</strong></span></div>
-      <a href="AIFDetail.dc.html" style="height: 44px; border-radius: 12px; border: 1px solid #6E52FA; color: #6E52FA; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">View fund</a>
-    </div>
-    <div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px">
-      <div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">[PMS name]</span><span style="font-size: 12px; color: #4F4C4D">PMS · Multi-cap equity</span></div>
-      <div style="display: flex; gap: 16px"><span style="font-size: 13px; color: #4F4C4D">Min <strong style="color: #231F20">₹50 L</strong></span><span style="font-size: 13px; color: #4F4C4D">Fee <strong style="color: #231F20">[structure]</strong></span></div>
-      <a href="PMSDetail.dc.html" style="height: 44px; border-radius: 12px; border: 1px solid #6E52FA; color: #6E52FA; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">View strategy</a>
-    </div>
+    <sc-if value="{{ show.research }}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="res-h" style="display: flex; flex-direction: column; gap: 12px; padding: 8px 20px 0">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h2 id="res-h" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px">Research picks</h2>
+          <a href="#" style="font-size: 14px; font-weight: 500; text-decoration: none">See all</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <a href="#" style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; text-decoration: none; color: #231F20; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #6E52FA; letter-spacing: 0.4px">STOCK · BUY</span>
+            <span style="font-size: 15px; font-weight: 600">[Stock name]</span>
+            <span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">[One-line thesis from research desk]</span>
+            <span style="font-size: 13px; font-weight: 600; margin-top: 4px">Read report →</span>
+          </a>
+          <a href="#" style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; text-decoration: none; color: #231F20; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 600; color: #6E52FA; letter-spacing: 0.4px">MF BASKET</span>
+            <span style="font-size: 15px; font-weight: 600">Core equity, 3 funds</span>
+            <span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">[Who it suits, horizon, risk]</span>
+            <span style="font-size: 13px; font-weight: 600; margin-top: 4px">Invest →</span>
+          </a>
+        </div>
+      </section>
+    </sc-if>
 
-    <div style="display: flex; justify-content: space-between; align-items: baseline">
-      <h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Research picks</h2>
-      <a href="#" style="font-size: 14px; font-weight: 500; text-decoration: none">See all</a>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-      <a href="#" style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; text-decoration: none; color: #231F20; display: flex; flex-direction: column; gap: 6px">
-        <span style="font-size: 11px; font-weight: 600; color: #6E52FA; letter-spacing: 0.4px">STOCK · BUY</span>
-        <span style="font-size: 15px; font-weight: 600">[Stock name]</span>
-        <span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">[One-line thesis from research desk]</span>
-        <span style="font-size: 13px; font-weight: 600; margin-top: 4px">Read report →</span>
-      </a>
-      <a href="#" style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; text-decoration: none; color: #231F20; display: flex; flex-direction: column; gap: 6px">
-        <span style="font-size: 11px; font-weight: 600; color: #6E52FA; letter-spacing: 0.4px">MF BASKET</span>
-        <span style="font-size: 15px; font-weight: 600">Core equity, 3 funds</span>
-        <span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">[Who it suits, horizon, risk]</span>
-        <span style="font-size: 13px; font-weight: 600; margin-top: 4px">Invest →</span>
-      </a>
-    </div>
+    <p style="margin: 8px 20px 0; font-size: 12px; line-height: 1.5; color: #757373">Returns as of [date]. Past returns are not a guide to future returns. Mutual fund investments are subject to market risks; read all scheme documents. PMS and AIFs are for eligible investors; read the disclosure document or placement memorandum before investing. [Entity name], AMFI-registered mutual fund distributor, ARN-[number].</p>
   </div>
 
   <nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 62px; box-sizing: border-box; padding: 8px; background: rgba(244, 244, 244, 0.94); border: 1px solid #FFFFFF; border-radius: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>Portfolio</a><a href="Explore.dc.html" aria-current="page" style="background: #EDEDED; border-radius: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #6E52FA; font-size: 10px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>Explore</a><a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>Inbox</a></nav>
@@ -96,7 +192,81 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 <script>
 (function () {
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(props) { super(props); this.state = { filter: 'all', cat: 'gold' }; }
+  renderVals() {
+    const s = this.state;
+    const CHIP = 'height: 38px; padding: 0 14px; border-radius: 100px; box-sizing: border-box; font-family: inherit; font-size: 13px; font-weight: 500; color: #231F20; cursor: pointer; flex: none; white-space: nowrap; ';
+    const chip = (on) => CHIP + (on ? 'border: 2px solid #6E52FA; background: #F8F5FF' : 'border: 1px solid #DADADF; background: #FFFFFF');
+    const F = [['all', 'All'], ['mf', 'Mutual funds'], ['pms', 'PMS'], ['aif', 'AIFs'], ['deals', 'Private deals'], ['research', 'Research']];
+    const filters = F.map(([id, label]) => ({ label: label, selected: s.filter === id ? 'true' : 'false', style: chip(s.filter === id), pick: () => this.setState({ filter: id }) }));
+    const is = (id) => s.filter === 'all' || s.filter === id;
+    const show = { mf: is('mf'), pms: is('pms'), aif: is('aif'), help: is('pms') || is('aif'), deals: is('deals'), research: is('research') };
+
+    const VH = 'Very high risk';
+    // Ordered by what this client's portfolio needs: gaps first, then covered, then too much.
+    const NEED = {
+      add: { badge: 'ADD HERE', badgeStyle: 'background: #E8F6EC; color: #15803D', dot: '#15803D' },
+      ok: { badge: 'ALREADY COVERED', badgeStyle: 'background: #F4F4F4; color: #4F4C4D', dot: '#C9C9CF' },
+      heavy: { badge: 'YOU HAVE ENOUGH', badgeStyle: 'background: #FEF1E8; color: #B4480F', dot: '#E07B39' }
+    };
+    const FUNDS = {
+      gold: { label: 'Gold', need: 'add', note: 'Gold is 1% of your investments. Your profile suits about 4%, to soften falls in shares.', list: [
+        ['SBI Gold Fund', 'High risk', '18.9%', 'IN YOUR PLAN', 'Low cost, and you can switch into it on Pocketful'],
+        ['HDFC Gold ETF Fund of Fund', 'High risk', '18.7%', '', 'Tracks the gold price closely'],
+        ['Nippon India Gold Savings', 'High risk', '18.6%', '', 'A similar option, slightly higher cost']] },
+      debt: { label: 'Debt', need: 'add', note: 'Debt and cash are 24% of your investments. Your education goal needs more safety as 2034 gets closer.', list: [
+        ['SBI Short Term Debt', 'Low to moderate risk', '7.1%', 'YOU HOLD ₹4.2 L', 'Top up what you have; it is in your plan'],
+        ['ICICI Pru Corporate Bond', 'Moderate risk', '7.4%', '', 'High-rated company bonds, 2–4 year horizon'],
+        ['Aditya Birla SL Corporate Bond', 'Moderate risk', '7.5%', '', 'A similar option with a longer average maturity']] },
+      large: { label: 'Large cap', need: 'add', note: 'Your two bluechip funds hold mostly the same stocks. Add large caps through a low-cost index fund rather than a third similar fund.', list: [
+        ['HDFC Index Fund Nifty 50', 'Index · ' + VH, '13.8%', 'IN YOUR PLAN', 'Lowest cost way to own India’s 50 largest companies'],
+        ['UTI Nifty 50 Index Fund', 'Index · ' + VH, '13.7%', '', 'Same index, similar cost'],
+        ['Nippon India Large Cap', VH, '19.2%', '', 'Actively managed; overlaps less with your bluechip funds']] },
+      flexi: { label: 'Flexi cap', need: 'ok', note: 'Parag Parikh Flexi Cap (₹28.4 L) already covers this. Topping it up beats adding a second flexi-cap fund.', list: [
+        ['Parag Parikh Flexi Cap', VH, '19.6%', 'YOU HOLD ₹28.4 L', 'Your largest fund; your plan adds to it'],
+        ['HDFC Flexi Cap', VH, '21.3%', '', 'Would overlap with what you hold'],
+        ['Kotak Flexicap', VH, '16.8%', '', 'Would overlap with what you hold']] },
+      mid: { label: 'Mid cap', need: 'ok', note: 'HDFC Mid Cap Opportunities and Mirae Asset Large & Midcap keep your mid caps within range.', list: [
+        ['HDFC Mid Cap Opportunities', VH, '26.2%', 'YOU HOLD ₹14.6 L', 'Your plan raises its SIP to ₹15,000'],
+        ['Motilal Oswal Midcap', VH, '30.4%', '', 'More concentrated, bigger swings'],
+        ['Kotak Emerging Equity', VH, '22.5%', '', 'Would overlap with what you hold']] },
+      small: { label: 'Small cap', need: 'heavy', note: 'Small caps are 24% of your shares, above the 16% that suits your profile. We don’t suggest adding more right now.', list: [] }
+    };
+    const order = ['gold', 'debt', 'large', 'flexi', 'mid', 'small'];
+    const cats = order.map((id) => ({
+      label: FUNDS[id].label, selected: s.cat === id ? 'true' : 'false',
+      style: chip(s.cat === id) + '; display: flex; align-items: center; gap: 6px',
+      dot: 'width: 8px; height: 8px; border-radius: 4px; flex: none; background: ' + NEED[FUNDS[id].need].dot,
+      pick: () => this.setState({ cat: id })
+    }));
+    const C = FUNDS[s.cat], N = NEED[C.need];
+    const cat = {
+      note: C.note, badge: N.badge, hasPicks: C.list.length > 0,
+      badgeStyle: 'align-self: flex-start; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 6px; ' + N.badgeStyle,
+      more: C.list.length ? 'See all ' + C.label.toLowerCase() + ' funds' : 'See small cap funds anyway'
+    };
+    const funds = C.list.map((f, i) => ({ rank: String(i + 1), name: f[0], meta: C.label + ' · ' + f[1], ret: f[2], tag: f[3], tagged: !!f[3], why: f[4] }));
+
+    const pms = [
+      { style: 'LARGE-CAP QUALITY', name: '[PMS strategy name]', manager: '[Fund manager]', benchLabel: 'Nifty 50 TRI', stocks: '25–30' },
+      { style: 'MULTI-CAP GROWTH', name: '[PMS strategy name]', manager: '[Fund manager]', benchLabel: 'Nifty 500 TRI', stocks: '20–25' },
+      { style: 'MID & SMALL CAP', name: '[PMS strategy name]', manager: '[Fund manager]', benchLabel: 'Nifty Midcap 150 TRI', stocks: '25–35' },
+      { style: 'VALUE', name: '[PMS strategy name]', manager: '[Fund manager]', benchLabel: 'Nifty 500 TRI', stocks: '15–20' }
+    ];
+
+    const ST = 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; align-self: flex-start; flex: none; ';
+    const aifs = [
+      { cat: 'II', name: '[AIF name]', meta: 'Category II · Private credit', tenure: '[x] yrs', status: 'Open', tone: 'open' },
+      { cat: 'II', name: '[AIF name]', meta: 'Category II · Pre-IPO and growth', tenure: '[x] yrs', status: 'Closes 15 Jan', tone: 'soon' },
+      { cat: 'III', name: '[AIF name]', meta: 'Category III · Long-short equity', tenure: 'Open-ended', status: 'Open', tone: 'open' },
+      { cat: 'II', name: '[AIF name]', meta: 'Category II · Real estate', tenure: '[x] yrs', status: 'Open', tone: 'open' }
+    ].map((a, i) => Object.assign({}, a, {
+      rowStyle: 'display: flex; gap: 12px; align-items: center; padding: 14px 0; text-decoration: none; color: #231F20' + (i ? '; border-top: 1px solid #F0F0F3' : ''),
+      statusStyle: ST + (a.tone === 'soon' ? 'background: #FEF1E8; color: #B4480F' : 'background: #E8F6EC; color: #15803D')
+    }));
+
+    return { filters: filters, show: show, cats: cats, cat: cat, funds: funds, pms: pms, aifs: aifs };
+  }
 }
 DCScreen.mount(Component, {});
 })();

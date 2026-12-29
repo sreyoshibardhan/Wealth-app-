@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP7e What we earn · commission disclosure · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">IP7e What we earn · commission disclosure</span>
+  <span class="proto-step"><a href="BeforeStart.dc.html" aria-label="Previous screen: IP7d Before you start · KYC, nominee, autopay" title="IP7d Before you start · KYC, nominee, autopay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="GoalStatus.dc.html" aria-label="Next screen: IP8 Plan started" title="IP8 Plan started"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1570px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="GoalApprove.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">What we earn</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">How Pocketful gets paid</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">Fund houses pay us a commission, called trail, on regular plans. Here is what we earn on the funds in your plan and on others we could have picked.</p>
+  </div>
+
+  <div style="padding: 16px; border-radius: 16px; background: #F8F5FF; border: 1px solid #E4DCFF; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 13px; color: #4F4C4D">On this plan, at today's values</span>
+    <span style="font-size: 22px; font-weight: 600">About ₹[calc] a year</span>
+    <span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">Paid by the fund houses from each fund's expenses, for as long as you stay invested. You don't pay it separately.</span>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Your plan and the alternatives</h2>
+  <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+    <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+      <span style="padding: 14px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #757373">{{ c.name }}</span>
+      <sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="3">
+        <div style="{{ r.style }}">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <sc-if value="{{ r.ours }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 10px; font-weight: 600; letter-spacing: 0.4px; padding: 2px 6px; border-radius: 6px; background: #F8F5FF; color: #6E52FA">IN YOUR PLAN</span></sc-if>
+            <span style="font-size: 14px; font-weight: 500">{{ r.fund }}</span>
+          </span>
+          <span style="font-size: 14px; font-weight: 600">[x]% a year</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.5; color: #4F4C4D">
+    <span>Commission is why a regular plan costs more each year than the same fund's direct plan. Pocketful offers regular plans only.</span>
+    <span>We pick funds for your profile and goals, not for what we earn. Your monthly statement (CAS) also shows the commission paid on each fund.</span>
+    <span>[Entity name], AMFI-registered mutual fund distributor, ARN-[number]. Rates as of [date].</span>
+  </div>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() {
+    const C = [
+      ['Large-cap index', ['HDFC Index Fund Nifty 50', 'UTI Nifty 50 Index Fund', 'Nippon India Large Cap']],
+      ['Flexi cap', ['Parag Parikh Flexi Cap', 'HDFC Flexi Cap', 'Kotak Flexicap']],
+      ['Mid cap', ['HDFC Mid Cap Opportunities', 'Motilal Oswal Midcap', 'Kotak Emerging Equity']],
+      ['Short-term debt', ['SBI Short Term Debt', 'ICICI Pru Short Term', 'Aditya Birla SL Short Term']],
+      ['Gold', ['SBI Gold Fund', 'HDFC Gold ETF Fund of Fund', 'Nippon India Gold Savings']]
+    ];
+    return { cats: C.map(([name, funds]) => ({ name: name, rows: funds.map((f, i) => ({ fund: f, ours: i === 0, style: 'display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0F0F3' })) })) };
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

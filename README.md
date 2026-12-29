@@ -9,9 +9,11 @@ What's in it: 82 screens in 9 sections:
 - sign-up and log in, including log in with a Pocketful account;
 - linking mutual funds through MFCentral QR;
 - Finvu account linking and the credit report;
-- the first visit and the plan: four short steps, sent to the RM, then one plan to review and approve;
+- the first visit and the plan: four short steps, then a mutual fund plan drafted by AI and approved by the RM (with their EUIN), the client's checks before starting (KYC, nominee, autopay), what Pocketful earns, and one OTP to start; PMS and AIF are pitched for money beyond the goals and booked as a slot with the RM;
 - the portfolio tabs;
 - goals after the plan: tracking, what-if sliders and adding a goal, plus portfolio health;
+- the RM app (internal): approving AI plans and PMS/AIF leads;
+- app themes: Classic, Emerald Vault, Ascend and Noir, switchable from the top of Home or Profile › App theme;
 - inbox, recommendations, explore and profile;
 - buying and selling mutual funds, PMS and AIF.
 
@@ -19,7 +21,7 @@ What's in it: 82 screens in 9 sections:
 arrows that step through the screens in canvas order. Tap inside a screen to follow the flow the way a
 client would.
 
-The prototype remembers where the client is in the journey (before a plan, plan ready, plan approved) on this device, so shared buttons like Portfolio and the Goals tab open the screen that fits that moment. "Start from the welcome screen" on the index begins again.
+The prototype remembers where the client is in the journey (before a plan, plan ready but not started, plan started) on this device, so shared buttons like Portfolio and the Goals tab open the screen that fits that moment. "Start from the welcome screen" on the index begins again.
 
 ## Deploy on Vercel
 

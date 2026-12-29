@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMS, AIF or mutual fund? · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">IP12 · PMS, AIF or mutual fund?</span>
+  <span class="proto-step"><a href="PMSBook.dc.html" aria-label="Previous screen: IP11 PMS &amp; AIF · book a slot with Ananya" title="IP11 PMS &amp; AIF · book a slot with Ananya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="RMLeads.dc.html" aria-label="Next screen: RM app · approvals &amp; PMS/AIF leads (internal)" title="RM app · approvals &amp; PMS/AIF leads (internal)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1120px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="PMSBook.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">Compare</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">PMS, AIF or mutual fund?</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">Mutual funds already cover your goals. This is what changes if you go further.</p>
+  </div>
+  <div style="position: sticky; top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 16px; border-radius: 12px; background: #F8F5FF; font-size: 13px; font-weight: 600; color: #5300F4"><span>Mutual fund</span><span>PMS</span><span>AIF</span></div>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Minimum</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>₹500</span><span>₹50 L</span><span>₹1 Cr</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Who manages it</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>A fund manager, for everyone in the fund</span><span>A manager, for you alone</span><span>A manager, for a small group</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Your shares</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>Units of the fund</span><span>Held in your own demat</span><span>Units of the fund</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Getting out</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>Any working day</span><span>Any time; exit costs in the first years</span><span>Usually locked until the fund closes</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Costs</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>Expense ratio</span><span>Management fee, maybe a profit share</span><span>Management fee and carry</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Returns shown as</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>Against a benchmark</span><span>TWRR against benchmark and peers</span><span>IRR, once the fund invests</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">How Pocketful is paid</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>Trail commission</span><span>Trail fee from the manager</span><span>Distribution fee, disclosed</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #F0F0F3">
+      <span style="font-size: 12px; font-weight: 600; color: #757373">Tax</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; line-height: 1.4"><span>When you sell</span><span>On every trade, in your name</span><span>Depends on the category</span></div>
+    </div>
+  </div>
+  <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4F4C4D">You can also invest in a PMS or AIF directly with the manager, without a distribution fee. General comparison only; each product's documents have the exact terms.</p>
+  <a href="PMSBook.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Talk to Ananya</a>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

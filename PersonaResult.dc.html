@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your plan · profile, send to RM · Pocketful Wealth prototype</title>
+<title>Your plan · investor profile · Pocketful Wealth prototype</title>
 <link rel="icon" href="assets/pocketful-logo.png">
 <link rel="stylesheet" href="css/fonts.css">
 <style>
@@ -15,14 +15,14 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 <body class="proto">
 <nav class="proto-bar" aria-label="Prototype">
   <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
-  <span class="proto-title">IP6 · Your plan · profile, send to RM</span>
-  <span class="proto-step"><a href="PersonaRisk.dc.html" aria-label="Previous screen: IP5 Your plan · risk comfort" title="IP5 Your plan · risk comfort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PlanSent.dc.html" aria-label="Next screen: IP7 Sent to Ananya" title="IP7 Sent to Ananya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+  <span class="proto-title">IP6 · Your plan · investor profile</span>
+  <span class="proto-step"><a href="PersonaRisk.dc.html" aria-label="Previous screen: IP5 Your plan · risk comfort" title="IP5 Your plan · risk comfort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="GoalApprove.dc.html" aria-label="Next screen: IP7 Your draft plan · AI, for RM approval" title="IP7 Your draft plan · AI, for RM approval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
 </nav>
 <main class="proto-stage">
   <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
 </main>
 <template id="screen-template">
-<div style="width: 390px; height: 2010px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+<div style="width: 390px; height: 1770px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
   <a href="PersonaRisk.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
   </a>
@@ -84,36 +84,22 @@ a{color:#6E52FA}a:hover{color:#5300F4}
       <div aria-hidden="true" style="position: relative; height: 10px; border-radius: 5px; background: #F4F4F4"><span style="position: absolute; top: 0; left: 5%; width: 5%; height: 10px; background: #D9D9FC"></span><span style="position: absolute; top: -4px; left: 1%; width: 3px; height: 18px; border-radius: 2px; background: #231F20"></span></div>
       <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 13px; color: #231F20">You have 1%</span><span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #FEF1E8; color: #B4480F">Below range</span></div>
     </div>
-    <div style="margin: 0 -4px; padding: 12px; border-radius: 12px; background: #F8F5FF; font-size: 13px; line-height: 1.45">Small caps should stay under 15% of your equity; today they're 24%. Ananya will cover this, and your gold, in your plan.</div>
+    <div style="margin: 0 -4px; padding: 12px; border-radius: 12px; background: #F8F5FF; font-size: 13px; line-height: 1.45">Small caps should stay under 15% of your equity; today they're 24%. Your plan covers this, and your gold.</div>
   </div>
 
   <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Your goals</h2><a href="PlanAmounts.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none; padding: 6px 0">Edit</a></div>
   <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
-    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0"><span style="width: 24px; height: 24px; border-radius: 12px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Family wealth</span><span style="font-size: 12px; color: #757373">By 2050</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹10.00 Cr</span><span style="font-size: 12px; color: #757373">85% on course</span></span></div>
-    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="width: 24px; height: 24px; border-radius: 12px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Retirement</span><span style="font-size: 12px; color: #757373">By 2045, at 60</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹9.08 Cr</span><span style="font-size: 12px; color: #757373">91% on course</span></span></div>
-    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="width: 24px; height: 24px; border-radius: 12px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Children's education</span><span style="font-size: 12px; color: #757373">By 2034</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹1.48 Cr</span><span style="font-size: 12px; color: #B4480F">67% on course</span></span></div>
+    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0"><span style="width: 24px; height: 24px; border-radius: 12px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Family wealth</span><span style="font-size: 12px; color: #757373">By 2050</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹2.47 Cr</span><span style="font-size: 12px; color: #757373">85% on course</span></span></div>
+    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="width: 24px; height: 24px; border-radius: 12px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Retirement</span><span style="font-size: 12px; color: #757373">By 2045, at 60</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹3 Cr</span><span style="font-size: 12px; color: #757373">91% on course</span></span></div>
+    <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="width: 24px; height: 24px; border-radius: 12px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Children's education</span><span style="font-size: 12px; color: #757373">By 2034</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹80 L</span><span style="font-size: 12px; color: #B4480F">67% on course</span></span></div>
     <div style="margin: 0 -16px; padding: 12px 16px; border-top: 1px solid #F0F0F3; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 13px; color: #4F4C4D">Monthly budget</span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 14px; font-weight: 600">₹1,00,000</span><span style="font-size: 12px; color: #757373">today ₹65,000</span></span></div>
   </div>
-  <span style="margin-top: -8px; font-size: 12px; color: #757373">"On course" means at today's SIPs, with returns that fit your profile.</span>
-
-  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">How should Ananya build your plan?</h2>
-  <div role="radiogroup" aria-label="How Ananya builds your plan" style="display: flex; flex-direction: column; gap: 8px">
-    <sc-for list="{{ hows }}" as="h" hint-placeholder-count="2">
-      <button type="button" role="radio" aria-checked="{{ h.checked }}" onClick="{{ h.pick }}" style="{{ h.style }}"><span style="{{ h.dot }}"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 14px; font-weight: 600">{{ h.label }}</span><span style="font-size: 12px; color: #4F4C4D">{{ h.help }}</span></span></button>
-    </sc-for>
-  </div>
-  <sc-if value="{{ isCall }}" hint-placeholder-val="{{ true }}">
-    <div role="radiogroup" aria-label="Call time" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -4px">
-      <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
-        <button type="button" role="radio" aria-checked="{{ s.checked }}" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="font-size: 13px; font-weight: 600">{{ s.day }}</span><span style="font-size: 12px; color: #4F4C4D">{{ s.time }}</span></button>
-      </sc-for>
-    </div>
-  </sc-if>
+  <span style="margin-top: -8px; font-size: 12px; line-height: 1.45; color: #757373">Amounts are in today's prices. "On course" means at today's SIPs, with returns that fit your profile.</span>
 
   <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4F4C4D">Valid until 27 Oct 2027. Retake it any time from Profile, or sooner if your life changes. Your profile alone isn't a recommendation to buy or sell. [Entity name], [SEBI registration no.]</p>
 
   <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
-    <a href="PlanSent.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Send to Ananya</a>
+    <a href="GoalApprove.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">See my plan</a>
     <a href="PersonaGoals.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none">Change my answers</a>
   </div>
 </div>
@@ -122,30 +108,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 <script>
 (function () {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { how: 'call', slot: 'tue' }; }
-  renderVals() {
-    const s = this.state;
-    const OPT = 'min-height: 60px; padding: 10px 14px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #231F20; cursor: pointer; ';
-    const hows = [
-      { id: 'call', label: 'On a 30-minute call', help: 'Talk it through, then she shares the plan here' },
-      { id: 'app', label: 'She sends it here', help: 'Review in your own time, ask questions in chat' }
-    ].map((h) => ({
-      label: h.label, help: h.help, checked: s.how === h.id ? 'true' : 'false',
-      style: OPT + (s.how === h.id ? 'border: 2px solid #6E52FA; background: #F8F5FF' : 'border: 1px solid #DADADF; background: #FFFFFF'),
-      dot: 'width: 18px; height: 18px; border-radius: 9px; box-sizing: border-box; flex: none; ' + (s.how === h.id ? 'border: 5px solid #6E52FA; background: #FFFFFF' : 'border: 2px solid #DADADF'),
-      pick: () => this.setState({ how: h.id })
-    }));
-    const slots = [
-      { id: 'tue', day: 'Tue 29 Oct', time: '11:00 AM' },
-      { id: 'wed', day: 'Wed 30 Oct', time: '4:00 PM' },
-      { id: 'thu', day: 'Thu 31 Oct', time: '6:30 PM' }
-    ].map((x) => ({
-      day: x.day, time: x.time, checked: s.slot === x.id ? 'true' : 'false',
-      style: 'min-height: 56px; padding: 6px; border-radius: 12px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: inherit; color: #231F20; cursor: pointer; ' + (s.slot === x.id ? 'border: 2px solid #6E52FA; background: #F8F5FF' : 'border: 1px solid #DADADF; background: #FFFFFF'),
-      pick: () => this.setState({ slot: x.id })
-    }));
-    return { hows: hows, slots: slots, isCall: s.how === 'call' };
-  }
+  renderVals() { return {}; }
 }
 DCScreen.mount(Component, {});
 })();

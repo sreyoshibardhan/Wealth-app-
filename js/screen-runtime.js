@@ -290,34 +290,43 @@
 
   /*
    * Journey stage. The design has separate screens for the same place at different moments
-   * (first visit, plan ready, plan approved). The prototype remembers the stage on this device and
-   * sends shared links (Portfolio, Net worth, Goals) to the screen that matches it.
+   * (first visit, plan ready but not started, plan started). The prototype remembers the stage on
+   * this device and sends shared links (Portfolio, Net worth, Goals) to the screen that matches it.
    */
   var STAGE_KEY = 'pocketful-proto-stage';
   var ROUTES = {
     'new': {
       'Home.dc.html': 'HomeStart.dc.html', 'HomeReady.dc.html': 'HomeStart.dc.html',
       'Goals.dc.html': 'PersonaGate.dc.html', 'GoalDetail.dc.html': 'PersonaGate.dc.html',
-      'PortfolioCheck.dc.html': 'PersonaGate.dc.html', 'GoalApprove.dc.html': 'PersonaGate.dc.html'
+      'PortfolioCheck.dc.html': 'PersonaGate.dc.html'
     },
-    'sent': {
+    'planned': {
       'Home.dc.html': 'HomeReady.dc.html', 'HomeStart.dc.html': 'HomeReady.dc.html',
-      'Goals.dc.html': 'HomeReady.dc.html', 'GoalDetail.dc.html': 'HomeReady.dc.html'
+      'Goals.dc.html': 'GoalApprove.dc.html', 'GoalDetail.dc.html': 'GoalApprove.dc.html',
+      'PersonaGate.dc.html': 'GoalApprove.dc.html'
     },
-    'approved': {
+    'started': {
       'HomeStart.dc.html': 'Home.dc.html', 'HomeReady.dc.html': 'Home.dc.html', 'PersonaGate.dc.html': 'Goals.dc.html'
     }
   };
-  var SETS = { 'Main.dc.html': 'new', 'PlanSent.dc.html': 'sent', 'GoalStatus.dc.html': 'approved' };
+  var OLD_NAMES = { 'sent': 'planned', 'approved': 'started' };
+  // Seeing the plan makes it 'planned', but never undoes a plan that has started.
+  var SETS = { 'Main.dc.html': 'new', 'GoalApprove.dc.html': 'planned', 'PlanApproval.dc.html': 'planned', 'PlanApproved.dc.html': 'planned', 'BeforeStart.dc.html': 'planned', 'GoalStatus.dc.html': 'started' };
+  var RANK = { 'new': 0, 'planned': 1, 'started': 2 };
 
-  function getStage() { try { return localStorage.getItem(STAGE_KEY); } catch (e) { return null; } }
+  function getStage() {
+    var s = null;
+    try { s = localStorage.getItem(STAGE_KEY); } catch (e) {}
+    return OLD_NAMES[s] || s;
+  }
   function setStage(s) { try { if (s) localStorage.setItem(STAGE_KEY, s); else localStorage.removeItem(STAGE_KEY); } catch (e) {} }
 
   function initStage() {
     var page = (location.pathname.split('/').pop() || '').split('?')[0];
     var asked = new URLSearchParams(location.search).get('stage');
-    if (asked) setStage(asked === 'reset' ? null : asked);
-    if (SETS[page]) setStage(SETS[page]);
+    if (asked) setStage(asked === 'reset' ? null : (OLD_NAMES[asked] || asked));
+    var sets = SETS[page];
+    if (sets && (page === 'Main.dc.html' || (RANK[sets] || 0) >= (RANK[getStage()] || 0))) setStage(sets);
     if (page === 'HomeStart.dc.html' && !getStage()) setStage('new');
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('#screen-root a[href]') : null;

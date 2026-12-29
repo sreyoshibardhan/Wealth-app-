@@ -7,7 +7,7 @@ Usage:
 
 <design project folder> holds canvas.json and the *.dc.html screens (the `project/` folder of the
 canvas). The output is plain HTML/CSS/JS that any static host (Vercel, Netlify, GitHub Pages) serves
-as is. Only the current "Phase 1" page is built; parked copies and the v0 page are left out.
+as is. The "Phase 1" page and the theme explorations are built; parked copies and the v0 page are left out.
 With --thumbs, screenshots for the index are taken with Playwright (pip install playwright).
 """
 import html
@@ -17,6 +17,7 @@ import re
 import sys
 
 PAGE = "phase1"
+PAGES = ["phase1", "themes"]
 SKIP_SECTION = re.compile(r"^Old copies", re.I)
 LOGO_BLOB = "/_blob/5078078093a2a1d993555357c0f048c8"
 LOGO_PATH = "assets/pocketful-logo.png"
@@ -33,12 +34,19 @@ def split_title(title):
 
 
 def sections(canvas):
-    """Phase 1 sections in canvas order: [{title, sub, notes, screens:[file…]}]."""
+    """Sections in canvas order, Phase 1 first, then theme explorations: [{title, sub, notes, screens:[file…]}]."""
+    out = []
+    for page in PAGES:
+        out += page_sections(canvas, page)
+    return out
+
+
+def page_sections(canvas, page):
     notes = canvas["notes"]
     boards = canvas["boards"]
     titles = sorted(
         (n["y"], n["x"], n["text"]) for n in notes.values()
-        if n.get("page") == PAGE and n.get("kind") == "title1"
+        if n.get("page") == page and n.get("kind") == "title1"
     )
     rows = sorted({t[0] for t in titles})
     out = []
@@ -50,11 +58,11 @@ def sections(canvas):
             inside = lambda x, y: ry < y < next_y and tx <= x < next_x
             screens = sorted(
                 (b["y"], b["x"], f) for f, b in boards.items()
-                if b.get("page") == PAGE and inside(b["x"], b["y"])
+                if b.get("page") == page and inside(b["x"], b["y"])
             )
             sticky = [
                 n["text"] for _, n in sorted(notes.items(), key=lambda kv: (kv[1]["y"], kv[1]["x"]))
-                if n.get("page") == PAGE and n.get("kind") != "title1" and inside(n["x"], n["y"] + 1)
+                if n.get("page") == page and n.get("kind") != "title1" and inside(n["x"], n["y"] + 1)
             ]
             out.append({"title": text, "notes": sticky, "screens": [s[2] for s in screens]})
     return [s for s in out if s["screens"] and not SKIP_SECTION.match(s["title"])]
@@ -170,11 +178,11 @@ def index_page(secs, boards, thumbs, first):
     <div class="ix-brand">Pocketful Wealth<small>Client mobile app · Phase 1 design</small></div>
   </header>
   <h1>Clickable prototype of the client app</h1>
-  <p class="ix-lede">Every screen from the Phase 1 design canvas, linked the way the flow works: sign-up, account linking, the first visit and the plan built with your RM, the portfolio tabs, goals and portfolio health, and buying and selling mutual funds, PMS and AIF. These are designed screens with sample data. Nothing here is live.</p>
+  <p class="ix-lede">Every screen from the Phase 1 design canvas, linked the way the flow works: sign-up, account linking, the first visit and a mutual fund plan drafted by AI and approved by the RM (with the RM for PMS and AIF), the portfolio tabs, goals and portfolio health, buying and selling mutual funds, PMS and AIF, and four app themes. These are designed screens with sample data. Nothing here is live.</p>
   <div class="ix-actions">
     <a class="ix-btn" href="{first}?stage=reset">Start from the welcome screen {ARROW_R}</a>
     <a class="ix-btn alt" href="HomeStart.dc.html?stage=new">Skip to the first visit</a>
-    <a class="ix-btn alt" href="Home.dc.html?stage=approved">See a client with a plan</a>
+    <a class="ix-btn alt" href="Home.dc.html?stage=started">See a client with a plan</a>
   </div>
   <div class="ix-meta">{total} screens in {len(secs)} sections. The prototype remembers where you are in the journey on this device, so Portfolio and Goals open the right screen for that moment. Start from the welcome screen to begin again.</div>
   <nav class="ix-toc" aria-label="Sections">{"".join(toc)}</nav>

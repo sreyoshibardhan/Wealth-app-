@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile › App theme · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">T2 · Profile › App theme</span>
+  <span class="proto-step"><a href="ThemeHome.dc.html" aria-label="Previous screen: T1 Home · tap a swatch at the top to switch theme" title="T1 Home · tap a swatch at the top to switch theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="ThemeVaultHome.dc.html" aria-label="Next screen: A1 Emerald Vault · Home" title="A1 Emerald Vault · Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="Me.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">Appearance</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">Choose your theme</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4C4D">Changes how the app looks, nothing else. You can also switch from the top of Home.</p>
+  </div>
+  <div role="radiogroup" aria-label="App theme" style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" role="radio" aria-checked="{{ on_classic }}" onClick="{{ pick_classic }}" style="{{ card_classic }}"><span style="width: 92px; height: 120px; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(128,128,128,0.25); box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: none; overflow: hidden"><span style="font-size: 7px; letter-spacing: 1px; color: #6E52FA; text-align: left">NET WORTH</span><span style="font-family: Figtree, system-ui, sans-serif; font-size: 17px; color: #231F20; text-align: left; line-height: 1">₹4.15 Cr</span><span style="height: 4px; border-radius: 2px; background: rgba(128,128,128,0.25)"><span style="display: block; width: 70%; height: 4px; border-radius: 2px; background: #6E52FA"></span></span><span style="height: 16px; border-radius: 8px; background: rgba(128,128,128,0.18)"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-size: 16px; font-weight: 600; color: #231F20">Classic</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Clean and bright. The everyday Pocketful look.</span></span><span style="{{ dot_classic }}"></span></button>
+<button type="button" role="radio" aria-checked="{{ on_vault }}" onClick="{{ pick_vault }}" style="{{ card_vault }}"><span style="width: 92px; height: 120px; border-radius: 14px; background: linear-gradient(160deg, #0F3A2D, #051510); border: 1px solid rgba(128,128,128,0.25); box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: none; overflow: hidden"><span style="font-size: 7px; letter-spacing: 1px; color: #CDAE62; text-align: left">NET WORTH</span><span style="font-family: Figtree, system-ui, sans-serif; font-size: 17px; color: #F3EEE2; text-align: left; line-height: 1">₹4.15 Cr</span><span style="height: 4px; border-radius: 2px; background: rgba(128,128,128,0.25)"><span style="display: block; width: 70%; height: 4px; border-radius: 2px; background: #CDAE62"></span></span><span style="height: 16px; border-radius: 8px; background: rgba(128,128,128,0.18)"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-size: 16px; font-weight: 600; color: #231F20">Emerald Vault</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Deep green and gold, like a private bank.</span></span><span style="{{ dot_vault }}"></span></button>
+<button type="button" role="radio" aria-checked="{{ on_ascend }}" onClick="{{ pick_ascend }}" style="{{ card_ascend }}"><span style="width: 92px; height: 120px; border-radius: 14px; background: linear-gradient(160deg, #1E3A31, #0A0B0D 60%); border: 1px solid rgba(128,128,128,0.25); box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: none; overflow: hidden"><span style="font-size: 7px; letter-spacing: 1px; color: #E2C99A; text-align: left">NET WORTH</span><span style="font-family: Figtree, system-ui, sans-serif; font-size: 17px; color: #F4F1EA; text-align: left; line-height: 1">₹4.15 Cr</span><span style="height: 4px; border-radius: 2px; background: rgba(128,128,128,0.25)"><span style="display: block; width: 70%; height: 4px; border-radius: 2px; background: #E2C99A"></span></span><span style="height: 16px; border-radius: 8px; background: rgba(128,128,128,0.18)"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-size: 16px; font-weight: 600; color: #231F20">Ascend</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Metallic, with streaks and milestones.</span></span><span style="{{ dot_ascend }}"></span></button>
+<button type="button" role="radio" aria-checked="{{ on_noir }}" onClick="{{ pick_noir }}" style="{{ card_noir }}"><span style="width: 92px; height: 120px; border-radius: 14px; background: radial-gradient(90% 60% at 100% 0%, rgba(158,59,69,0.35), transparent 65%), #0B0A0A; border: 1px solid rgba(128,128,128,0.25); box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: none; overflow: hidden"><span style="font-size: 7px; letter-spacing: 1px; color: #9E3B45; text-align: left">NET WORTH</span><span style="font-family: Figtree, system-ui, sans-serif; font-size: 17px; color: #EEE7DA; text-align: left; line-height: 1">₹4.15 Cr</span><span style="height: 4px; border-radius: 2px; background: rgba(128,128,128,0.25)"><span style="display: block; width: 70%; height: 4px; border-radius: 2px; background: #9E3B45"></span></span><span style="height: 16px; border-radius: 8px; background: rgba(128,128,128,0.18)"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-size: 16px; font-weight: 600; color: #231F20">Noir</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Black, ivory and oxblood. Quiet luxury.</span></span><span style="{{ dot_noir }}"></span></button>
+  </div>
+  <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #757373">Numbers, statements and disclosures read the same in every theme. Your choice is saved on this device.</p>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { theme: 'classic' }; }
+  renderVals() {
+    const t = this.state.theme, v = {};
+    ['classic', 'vault', 'ascend', 'noir'].forEach((id) => {
+      const on = t === id;
+      v['on_' + id] = on ? 'true' : 'false';
+      v['pick_' + id] = () => this.setState({ theme: id });
+      v['card_' + id] = 'width: 100%; padding: 12px; border-radius: 18px; box-sizing: border-box; display: flex; gap: 14px; align-items: center; font-family: inherit; cursor: pointer; background: #FFFFFF; ' + (on ? 'border: 2px solid #6E52FA' : 'border: 1px solid #E8E8EE');
+      v['dot_' + id] = 'width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; flex: none; ' + (on ? 'border: 7px solid #6E52FA' : 'border: 2px solid #DADADF');
+    });
+    return v;
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

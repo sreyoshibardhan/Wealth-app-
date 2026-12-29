@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RM app · approvals &amp; PMS/AIF leads (internal) · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">RM app · approvals &amp; PMS/AIF leads (internal)</span>
+  <span class="proto-step"><a href="CompareMF.dc.html" aria-label="Previous screen: IP12 PMS, AIF or mutual fund?" title="IP12 PMS, AIF or mutual fund?"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PersonaGate.dc.html" aria-label="Next screen: IP10 Plan needed (sheet, no plan yet)" title="IP10 Plan needed (sheet, no plan yet)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1430px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.6px; padding: 4px 10px; border-radius: 100px; background: #231F20; color: #FFFFFF">POCKETFUL RM · INTERNAL</span>
+    <span style="width: 40px; height: 40px; border-radius: 20px; background: #F8F5FF; color: #6E52FA; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">AM</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">Good morning, Ananya</h1>
+    <p style="margin: 0; font-size: 14px; color: #4F4C4D">3 plans to approve · 4 PMS and AIF leads</p>
+  </div>
+  <sc-if value="{{ showApprovals }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Plans to approve · 3</h2>
+      <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">AI drafts waiting for you. Clients see "usually within 2 working hours".</span>
+      <sc-for list="{{ approvals }}" as="a" hint-placeholder-count="3">
+        <a href="{{ a.href }}" style="padding: 14px 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; gap: 12px; align-items: center; text-decoration: none; color: #231F20">
+          <span style="width: 40px; height: 40px; border-radius: 20px; background: #F4F4F4; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{ a.initials }}</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ a.name }}</span><span style="font-size: 12px; color: #4F4C4D">{{ a.what }}</span><span style="{{ a.waitStyle }}">{{ a.wait }}</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#757373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+        </a>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showLeads }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">PMS and AIF leads · 4</h2>
+      <span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Flagged by AI from client data. You decide who to contact and what suits them; record suitability before you pitch.</span>
+      <sc-for list="{{ leads }}" as="l" hint-placeholder-count="4">
+        <div style="padding: 14px 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; gap: 12px; align-items: center">
+            <span style="width: 40px; height: 40px; border-radius: 20px; background: #F4F4F4; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{ l.initials }}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ l.name }}</span><span style="font-size: 12px; color: #4F4C4D">{{ l.meta }}</span></span>
+          </div>
+          <span style="font-size: 13px; line-height: 1.45"><strong style="font-weight: 600">Why: </strong>{{ l.why }}</span>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <span style="{{ l.pmsStyle }}">{{ l.pms }}</span><span style="{{ l.aifStyle }}">{{ l.aif }}</span>
+            <sc-if value="{{ l.warn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #FEF1E8; color: #B4480F">{{ l.warnText }}</span></sc-if>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #F0F0F3">
+            <span style="font-size: 12px; color: #4F4C4D">{{ l.status }}</span>
+            <span style="display: flex; gap: 8px"><a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0">{{ l.action }}</a></span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'approvals' }; }
+  renderVals() {
+    const s = this.state;
+    const chip = (on) => 'height: 40px; padding: 0 14px; border-radius: 100px; box-sizing: border-box; font-family: inherit; font-size: 14px; font-weight: 500; color: #231F20; cursor: pointer; ' + (on ? 'border: 2px solid #6E52FA; background: #F8F5FF' : 'border: 1px solid #DADADF; background: #FFFFFF');
+    const tabs = [['approvals', 'Plans to approve · 3'], ['leads', 'PMS and AIF leads · 4']].map(([id, label]) => ({ label: label, selected: s.tab === id ? 'true' : 'false', style: chip(s.tab === id), pick: () => this.setState({ tab: id }) }));
+    const W = (late) => 'font-size: 12px; font-weight: 600; color: ' + (late ? '#B4480F' : '#757373');
+    const approvals = [
+      { initials: 'RS', name: 'Rahul Sharma', what: 'AI plan · ₹1,00,000 a month · 2 raised, 2 new, 1 switch', wait: 'Waiting 38 min', late: false, href: 'RMPlanReview.dc.html' },
+      { initials: 'PN', name: 'Priya Nair', what: 'AI plan · ₹40,000 a month · new client', wait: 'Waiting 1 h 52 min', late: true, href: '#' },
+      { initials: 'AK', name: 'Arjun Kapoor', what: 'Plan update · SIP raised by ₹10,000', wait: 'Waiting 12 min', late: false, href: '#' }
+    ].map((a) => Object.assign(a, { waitStyle: W(a.late) }));
+    const OK = 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #E8F6EC; color: #15803D';
+    const NO = 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #F4F4F4; color: #757373';
+    const leads = [
+      { initials: 'RS', name: 'Rahul Sharma', meta: '₹2.53 Cr · Moderately aggressive', why: '₹22 L FD matures 14 Nov; ₹86.4 L in direct stocks across 2 brokers.', pms: true, aif: true, status: 'Call booked · Tue 29 Oct, 11:00', action: 'Open notes' },
+      { initials: 'PN', name: 'Priya Nair', meta: '₹1.40 Cr · Aggressive', why: '₹60 L from an ESOP sale landed in her savings account this week.', pms: true, aif: true, status: 'Not contacted', action: 'Call' },
+      { initials: 'VR', name: 'Vikram Rao', meta: '₹78 L · Moderate', why: '₹30 L not linked to any goal for over a year.', pms: true, aif: false, status: 'Not contacted', action: 'Call' },
+      { initials: 'MI', name: 'Meera Iyer', meta: '₹3.10 Cr · Conservative', why: 'Opened two PMS pages in Explore this week.', pms: true, aif: true, warn: 'Conservative profile: check suitability first', status: 'Not contacted', action: 'Call' }
+    ].map((l) => Object.assign(l, { pms: l.pms ? 'PMS eligible' : 'PMS: below ₹50 L', pmsStyle: l.pms ? OK : NO, aif: l.aif ? 'AIF eligible' : 'AIF: below ₹1 Cr', aifStyle: l.aif ? OK : NO, warn: !!l.warn, warnText: l.warn || '' }));
+    return { showApprovals: true, showLeads: true, approvals: approvals, leads: leads };
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

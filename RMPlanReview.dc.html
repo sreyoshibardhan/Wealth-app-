@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RM app · review an AI plan (internal) · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">RM app · review an AI plan (internal)</span>
+  <span class="proto-step"><a href="PlanApproval.dc.html" aria-label="Previous screen: IP7b Sent to Ananya for approval" title="IP7b Sent to Ananya for approval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PlanApproved.dc.html" aria-label="Next screen: IP7c Plan approved by Ananya (EUIN)" title="IP7c Plan approved by Ananya (EUIN)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1340px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="RMLeads.dc.html" aria-label="Back to work queue" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.6px; padding: 4px 10px; border-radius: 100px; background: #231F20; color: #FFFFFF">INTERNAL</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">AI draft · review</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">Rahul's plan</h1>
+    <span style="font-size: 13px; color: #4F4C4D">Rahul Sharma · Moderately aggressive, valid to Oct 2027 · ₹2.53 Cr · 3 goals</span>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Automatic checks</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 11px 0"><span style="width: 22px; height: 22px; border-radius: 11px; background: #E8F6EC; color: #15803D; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 500">Every fund is on the curated list</span></span></div><div style="display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: 1px solid #F0F0F3"><span style="width: 22px; height: 22px; border-radius: 11px; background: #E8F6EC; color: #15803D; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 500">Funds suit a Moderately aggressive profile</span></span></div><div style="display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: 1px solid #F0F0F3"><span style="width: 22px; height: 22px; border-radius: 11px; background: #E8F6EC; color: #15803D; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 500">Nothing sold outside Pocketful; no direct-to-regular moves</span></span></div><div style="display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: 1px solid #F0F0F3"><span style="width: 22px; height: 22px; border-radius: 11px; background: #E8F6EC; color: #15803D; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 500">Tax shown to the client</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">Switch: est. ₹[calc] · no exit load</span></span></div><div style="display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: 1px solid #F0F0F3"><span style="width: 22px; height: 22px; border-radius: 11px; background: #FEF1E8; color: #B4480F; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">!</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 500">Small caps 24%, above the 16% limit</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">The AI left this to you. Talk it through on Tuesday's call.</span></span></div>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">What the AI suggested</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; color: #757373; text-transform: uppercase; letter-spacing: 0.4px">Family wealth</span><span style="font-size: 13px; font-weight: 500">Nippon India Small Cap · Groww</span></span><span style="font-size: 13px; font-weight: 600">₹10,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">no change</span></div><div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; color: #757373; text-transform: uppercase; letter-spacing: 0.4px">Family wealth</span><span style="font-size: 13px; font-weight: 500">SBI Gold Fund</span></span><span style="font-size: 13px; font-weight: 600">₹5,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">new</span></div><div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; color: #757373; text-transform: uppercase; letter-spacing: 0.4px">Retirement</span><span style="font-size: 13px; font-weight: 500">HDFC Index Fund Nifty 50</span></span><span style="font-size: 13px; font-weight: 600">₹20,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">raised</span></div><div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; color: #757373; text-transform: uppercase; letter-spacing: 0.4px">Retirement</span><span style="font-size: 13px; font-weight: 500">Parag Parikh Flexi Cap</span></span><span style="font-size: 13px; font-weight: 600">₹15,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">no change</span></div><div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; color: #757373; text-transform: uppercase; letter-spacing: 0.4px">Education</span><span style="font-size: 13px; font-weight: 500">HDFC Mid Cap Opportunities</span></span><span style="font-size: 13px; font-weight: 600">₹15,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">raised</span></div><div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid #F0F0F3"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; color: #757373; text-transform: uppercase; letter-spacing: 0.4px">Education</span><span style="font-size: 13px; font-weight: 500">SBI Short Term Debt</span></span><span style="font-size: 13px; font-weight: 600">₹20,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">new</span></div>
+    <div style="display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid #E8E8EE"><span style="flex: 1; font-size: 13px; font-weight: 600">Switch on Pocketful</span><span style="font-size: 13px; font-weight: 600">₹8,00,000</span><span style="font-size: 11px; color: #757373; width: 58px; text-align: right">PPFC → Gold</span></div>
+    <a href="GoalApprove.dc.html" style="padding: 10px 0 14px; border-top: 1px solid #F0F0F3; font-size: 13px; font-weight: 600; text-decoration: none">Open the plan as Rahul sees it</a>
+  </div>
+
+  <label style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 14px; font-weight: 600">Your note to Rahul</span>
+    <textarea rows="4" style="padding: 12px; border-radius: 12px; border: 1px solid #DADADF; font-family: inherit; font-size: 14px; line-height: 1.5; color: #231F20; resize: none">This fits your goals and profile. I've kept the SIPs as suggested. On our call I'd like to talk about your small caps and your FD that matures in November.</textarea>
+  </label>
+
+  <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <button type="button" onClick="{{ approve }}" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none; border: 0; font-family: inherit; cursor: pointer">Approve with my EUIN</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+        <a href="GoalApprove.dc.html" style="height: 46px; border-radius: 12px; border: 1px solid #DADADF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none; color: #231F20">Edit plan</a>
+        <a href="#" style="height: 46px; border-radius: 12px; border: 1px solid #DADADF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none; color: #231F20">Send back</a>
+      </div>
+      <span style="font-size: 12px; line-height: 1.45; color: #757373">Approving records you as the person who advised on these orders (EUIN E[number]) and saves the checks above with the plan.</span>
+    </div>
+  </sc-if>
+  <sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="padding: 14px 16px; border-radius: 14px; background: #E8F6EC; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 600; color: #15803D">Approved · 11:40 AM</span><span style="font-size: 13px; line-height: 1.45">Rahul gets a notification now. Orders go out only after he confirms with OTP.</span></div>
+      <a href="PlanApproved.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">See what Rahul sees</a>
+      <a href="RMLeads.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none">Back to work queue</a>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { approved: false }; }
+  renderVals() { const a = !!this.state.approved; return { approved: a, pending: !a, approve: () => this.setState({ approved: true }) }; }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

@@ -9,6 +9,14 @@
 <style>
 body{margin:0}
 a{color:#6E52FA}a:hover{color:#5300F4}
+input[data-risk-range]{-webkit-appearance:none;appearance:none}
+input[data-risk-range]::-webkit-slider-runnable-track{height:32px;background:transparent}
+input[data-risk-range]::-moz-range-track{height:32px;background:transparent}
+input[data-risk-range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:2px;border-radius:50%;background:#FFFFFF;border:2px solid #6E52FA;box-shadow:0 2px 6px rgba(35,31,32,.18)}
+input[data-risk-range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:2px solid #6E52FA;box-shadow:0 2px 6px rgba(35,31,32,.18)}
+input[data-risk-range]:focus-visible{outline:none}
+input[data-risk-range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px #E4DCFF}
+input[data-risk-range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px #E4DCFF}
 </style>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
@@ -16,13 +24,13 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 <nav class="proto-bar" aria-label="Prototype">
   <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
   <span class="proto-title">IP5 · Your plan · risk comfort</span>
-  <span class="proto-step"><a href="PersonaSituation.dc.html" aria-label="Previous screen: IP4 Your plan · about you" title="IP4 Your plan · about you"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PersonaResult.dc.html" aria-label="Next screen: IP6 Your plan · profile, send to RM" title="IP6 Your plan · profile, send to RM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+  <span class="proto-step"><a href="PersonaSituation.dc.html" aria-label="Previous screen: IP4 Your plan · about you" title="IP4 Your plan · about you"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="PersonaResult.dc.html" aria-label="Next screen: IP6 Your plan · investor profile" title="IP6 Your plan · investor profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
 </nav>
 <main class="proto-stage">
   <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
 </main>
 <template id="screen-template">
-<div style="width: 390px; height: 1180px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+<div style="width: 390px; height: 1220px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
   <a href="PersonaSituation.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
   </a>
@@ -41,19 +49,41 @@ a{color:#6E52FA}a:hover{color:#5300F4}
     </sc-for>
   </div>
 
-  <h2 style="margin: 24px 0 0; font-size: 16px; line-height: 1.4; font-weight: 600">For every ₹1 Cr, which one-year range would you accept?</h2>
-  <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4F4C4D">Bigger possible gains come with bigger possible losses.</p>
-  <div role="radiogroup" aria-label="One-year range you would accept" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
-    <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="4">
-      <button type="button" role="radio" aria-checked="{{ r.checked }}" onClick="{{ r.pick }}" style="{{ r.style }}">
-        <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%"><span style="font-size: 14px; font-weight: 600">{{ r.name }}</span><span style="font-size: 13px; color: #4F4C4D">{{ r.text }}</span></span>
-        <span aria-hidden="true" style="position: relative; display: block; width: 100%; height: 10px; border-radius: 5px; background: #F4F4F4">
-          <span style="{{ r.lossBar }}"></span><span style="{{ r.gainBar }}"></span><span style="position: absolute; left: 40%; top: -3px; width: 2px; height: 16px; background: #231F20"></span>
-        </span>
-      </button>
-    </sc-for>
+  <h2 id="range-q" style="margin: 24px 0 0; font-size: 16px; line-height: 1.4; font-weight: 600">For every ₹1 Cr, which one-year range would you accept?</h2>
+  <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4F4C4D">Move the slider. Bigger possible gains come with bigger possible losses.</p>
+  <div style="margin-top: 12px; padding: 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+      <span style="padding: 4px 10px; border-radius: 100px; background: #F8F5FF; color: #5300F4; font-size: 13px; font-weight: 600">{{ level.name }}</span>
+      <span style="font-size: 12px; color: #757373">{{ level.step }}</span>
+    </div>
+    <div aria-live="polite" style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; color: #4F4C4D">In one year, ₹1 Cr could be worth</span>
+      <div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.5px; color: #B4480F">{{ level.low }}</span><span style="font-size: 12px; color: #4F4C4D">in a bad year · {{ level.lossText }}</span></span>
+        <span style="font-size: 14px; color: #757373; padding-bottom: 20px">to</span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right"><span style="font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.5px; color: #5300F4">{{ level.high }}</span><span style="font-size: 12px; color: #4F4C4D">in a good year · {{ level.gainText }}</span></span>
+      </div>
+    </div>
+    <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 4px">
+      <span style="position: relative; display: block; height: 12px; border-radius: 6px; background: #F4F4F4">
+        <span style="{{ level.lossBar }}"></span><span style="{{ level.gainBar }}"></span><span style="position: absolute; left: 40%; top: -4px; width: 2px; height: 20px; margin-left: -1px; background: #231F20"></span>
+      </span>
+      <span style="position: relative; display: block; height: 16px"><span style="position: absolute; left: 40%; transform: translateX(-50%); font-size: 11px; color: #4F4C4D">₹1 Cr</span></span>
+    </div>
+    <span style="display: block; min-height: 38px; font-size: 13px; line-height: 1.45; color: #231F20">{{ level.mix }}</span>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 2px">
+      <span style="position: relative; display: block; height: 32px">
+        <span aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 13px; height: 6px; border-radius: 3px; background: #E4DCFF"></span>
+        <span aria-hidden="true" style="{{ level.fill }}"></span>
+        <sc-for list="{{ ticks }}" as="k" hint-placeholder-count="5">
+          <span aria-hidden="true" style="{{ k.style }}"></span>
+        </sc-for>
+        <input data-risk-range="" type="range" min="0" max="4" step="1" value="{{ rangeIndex }}" onChange="{{ onRange }}" aria-labelledby="range-q" aria-valuetext="{{ level.valueText }}" style="position: absolute; inset: 0; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer">
+      </span>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4F4C4D"><span>Steadier</span><span>Bigger swings</span></div>
+    </div>
   </div>
-  <div style="margin-top: 8px; display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; font-size: 12px; color: #4F4C4D"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E07B39"></span>Possible loss</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #6E52FA"></span>Possible gain</span><span>Illustrative, not a forecast</span></div>
+  <p style="margin: 8px 0 0; font-size: 12px; color: #757373">Illustrative ranges, not a forecast.</p>
 
   <h2 style="margin: 24px 0 0; font-size: 16px; font-weight: 600">What have you invested in before?</h2>
   <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4F4C4D">We've ticked what we found in your accounts.</p>
@@ -70,7 +100,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 <script>
 (function () {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { fall: 'more', range: 'growth', exp: ['mf', 'stocks', 'bonds'] }; }
+  constructor(props) { super(props); this.state = { fall: 'more', range: 3, exp: ['mf', 'stocks', 'bonds'] }; }
   renderVals() {
     const s = this.state;
     const ROW = 'min-height: 50px; padding: 0 14px; border-radius: 14px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; font-size: 14px; font-weight: 500; color: #231F20; cursor: pointer; ';
@@ -88,19 +118,27 @@ class Component extends DCLogic {
       pick: () => this.setState({ fall: o.id })
     }));
     const LO = 30, SPAN = 75;
-    const ranges = [
-      { id: 'steady', name: 'Steady', loss: 2, gain: 9 },
-      { id: 'moderate', name: 'Moderate', loss: 8, gain: 16 },
-      { id: 'growth', name: 'Growth', loss: 18, gain: 28 },
-      { id: 'high', name: 'High growth', loss: 30, gain: 45 }
-    ].map((r) => ({
-      name: r.name,
-      text: '−₹' + r.loss + ' L to +₹' + r.gain + ' L',
-      checked: s.range === r.id ? 'true' : 'false',
-      style: 'padding: 12px 14px; border-radius: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; text-align: left; font-family: inherit; color: #231F20; cursor: pointer; ' + sel(s.range === r.id),
-      lossBar: 'position: absolute; top: 0; height: 10px; border-radius: 5px 0 0 5px; background: #E07B39; left: ' + ((LO - r.loss) / SPAN * 100).toFixed(2) + '%; width: ' + (r.loss / SPAN * 100).toFixed(2) + '%',
-      gainBar: 'position: absolute; top: 0; height: 10px; border-radius: 0 5px 5px 0; background: #6E52FA; left: 40%; width: ' + (r.gain / SPAN * 100).toFixed(2) + '%',
-      pick: () => this.setState({ range: r.id })
+    const LEVELS = [
+      { name: 'Steady', loss: 2, gain: 9, mix: 'Mostly debt and deposits. Small dips, and smaller gains.' },
+      { name: 'Moderate', loss: 8, gain: 16, mix: 'More debt than shares. Dips stay fairly small.' },
+      { name: 'Balanced', loss: 13, gain: 22, mix: 'About half in shares, half in debt and gold.' },
+      { name: 'Growth', loss: 18, gain: 28, mix: 'Mostly shares, with some debt and gold to soften falls.' },
+      { name: 'High growth', loss: 30, gain: 45, mix: 'Nearly all shares, including smaller companies. Big swings either way.' }
+    ];
+    const lakh = (l) => l >= 100 ? '₹' + (l / 100).toFixed(2).replace(/0$/, '') + ' Cr' : '₹' + l + ' L';
+    const idx = Math.max(0, Math.min(4, Number(s.range)));
+    const L = LEVELS[idx];
+    const level = {
+      name: L.name, step: (idx + 1) + ' of 5', mix: L.mix,
+      low: lakh(100 - L.loss), high: lakh(100 + L.gain),
+      lossText: '−₹' + L.loss + ' L', gainText: '+₹' + L.gain + ' L',
+      valueText: L.name + ': ₹1 Cr could be worth ' + lakh(100 - L.loss) + ' to ' + lakh(100 + L.gain) + ' in a year',
+      lossBar: 'position: absolute; top: 0; height: 12px; border-radius: 6px 0 0 6px; background: #E07B39; transition: left .2s, width .2s; left: ' + ((LO - L.loss) / SPAN * 100).toFixed(2) + '%; width: ' + (L.loss / SPAN * 100).toFixed(2) + '%',
+      gainBar: 'position: absolute; top: 0; height: 12px; border-radius: 0 6px 6px 0; background: #6E52FA; transition: width .2s; left: 40%; width: ' + (L.gain / SPAN * 100).toFixed(2) + '%',
+      fill: 'position: absolute; left: 14px; top: 13px; height: 6px; border-radius: 3px; background: #6E52FA; width: calc((100% - 28px) * ' + (idx / 4).toFixed(2) + ')'
+    };
+    const ticks = LEVELS.map((x, i) => ({
+      style: 'position: absolute; top: 12px; width: 8px; height: 8px; margin-left: -4px; border-radius: 4px; left: calc(14px + (100% - 28px) * ' + (i / 4).toFixed(2) + '); background: ' + (i <= idx ? '#6E52FA' : '#C9BDFB')
     }));
     const on = (id) => s.exp.indexOf(id) !== -1;
     const exp = [
@@ -111,7 +149,7 @@ class Component extends DCLogic {
       style: 'height: 40px; padding: 0 14px; border-radius: 100px; box-sizing: border-box; font-family: inherit; font-size: 13px; font-weight: 500; color: #231F20; cursor: pointer; ' + (on(e.id) ? 'border: 2px solid #6E52FA; background: #F8F5FF' : 'border: 1px solid #DADADF; background: #FFFFFF'),
       toggle: () => this.setState({ exp: on(e.id) ? s.exp.filter((x) => x !== e.id) : s.exp.concat([e.id]) })
     }));
-    return { fall: fall, ranges: ranges, exp: exp };
+    return { fall: fall, level: level, ticks: ticks, rangeIndex: idx, onRange: (e) => this.setState({ range: Number(e.target.value) }), exp: exp };
   }
 }
 DCScreen.mount(Component, {});

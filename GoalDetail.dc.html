@@ -22,7 +22,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
   <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
 </main>
 <template id="screen-template">
-<div style="width: 390px; height: 1570px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+<div style="width: 390px; height: 1590px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
   <div style="display: flex; align-items: center; justify-content: space-between">
     <a href="Goals.dc.html" aria-label="Back to goals" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
@@ -41,16 +41,16 @@ a{color:#6E52FA}a:hover{color:#5300F4}
   <div style="padding: 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 12px">
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
       <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">Earmarked today</span><span style="font-size: 20px; font-weight: 600">₹32.8 L</span></div>
-      <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 1px solid #F0F0F3"><span style="font-size: 12px; color: #757373">Target in 2034</span><span style="font-size: 20px; font-weight: 600">₹1.48 Cr</span><span style="font-size: 12px; color: #757373">₹80 L in today's money</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 1px solid #F0F0F3"><span style="font-size: 12px; color: #757373">Target</span><span style="font-size: 20px; font-weight: 600">₹80 L</span><span style="font-size: 12px; color: #757373">in today's prices</span></div>
     </div>
     <div aria-hidden="true" style="height: 8px; border-radius: 4px; background: #F0F0F3"><div style="width: 91%; height: 8px; border-radius: 4px; background: #6E52FA"></div></div>
     <span style="font-size: 13px; color: #4F4C4D">With your plan's SIPs of ₹50,000 a month, you're on course for 91% of the target.</span>
   </div>
 
   <div style="padding: 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 14px">
-    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Try a different SIP</h2>
+    <div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Try a different SIP</h2><span style="font-size: 12px; color: #757373">All amounts in today's prices</span></div>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">Value in 2034</span><span aria-live="polite" style="font-size: 22px; font-weight: 600">{{ projText }}</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #757373">Worth by 2034</span><span aria-live="polite" style="font-size: 22px; font-weight: 600">{{ projText }}</span></div>
       <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 1px solid #F0F0F3"><span style="font-size: 12px; color: #757373">Of the target</span><span aria-live="polite" style="{{ covStyle }}">{{ covText }}</span></div>
     </div>
     <svg width="316" height="136" viewBox="0 0 316 136" role="img" aria-label="{{ chartLabel }}" style="display: block; max-width: 100%">
@@ -58,7 +58,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
       <path d="{{ areaPath }}" fill="#F8F5FF"></path>
       <path d="{{ linePath }}" fill="none" stroke="#6E52FA" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
       <line x1="8" y1="{{ targetY }}" x2="308" y2="{{ targetY }}" stroke="#B4480F" stroke-width="1.5" stroke-dasharray="5 4"></line>
-      <text x="308" y="{{ targetLabelY }}" text-anchor="end" font-size="11" fill="#B4480F" font-family="Figtree, system-ui, sans-serif">Target ₹1.48 Cr</text>
+      <text x="308" y="{{ targetLabelY }}" text-anchor="end" font-size="11" fill="#B4480F" font-family="Figtree, system-ui, sans-serif">Target ₹80 L</text>
       <text x="8" y="130" font-size="11" fill="#757373" font-family="Figtree, system-ui, sans-serif">Today</text>
       <text x="308" y="130" text-anchor="end" font-size="11" fill="#757373" font-family="Figtree, system-ui, sans-serif">2034</text>
     </svg>
@@ -72,7 +72,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
       <input type="range" min="0" max="20" step="1" value="{{ step }}" onChange="{{ onStep }}" style="width: 100%; height: 28px; margin: 0; accent-color: #6E52FA">
     </label>
     <div aria-live="polite" style="{{ calloutStyle }}">{{ calloutText }}</div>
-    <span style="font-size: 12px; color: #757373">Trying numbers here doesn't change your plan. If you like one, ask Ananya.</span>
+    <span style="font-size: 12px; color: #757373">Trying numbers here doesn't change anything until you update your plan.</span>
   </div>
 
   <div style="padding: 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 12px">
@@ -87,7 +87,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
   </div>
 
   <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
-    <div style="padding: 14px 0 4px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Earmarked for this goal</h2><a href="Inbox.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none; padding: 8px 0">Ask Ananya</a></div>
+    <div style="padding: 14px 0 4px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Earmarked for this goal</h2><a href="GoalApprove.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none; padding: 8px 0">Change</a></div>
     <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0">
       <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 500">Mirae Asset Large &amp; Midcap</span><span style="font-size: 12px; color: #757373">Zerodha Coin · SIP ₹15,000, view only</span></div>
       <span style="font-size: 14px; font-weight: 600">₹18.2 L</span>
@@ -104,10 +104,10 @@ a{color:#6E52FA}a:hover{color:#5300F4}
   </div>
 
   <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
-    <a href="Inbox.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Ask Ananya to change it</a>
+    <a href="GoalApprove.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Update my SIPs for this goal</a>
     <a href="MFDiscover.dc.html" style="height: 50px; border-radius: 12px; border: 1px solid #5300F4; color: #5300F4; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">Invest a lump sum for it</a>
   </div>
-  <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4F4C4D">Assumes 9% a year before tax, with SIPs paid at month end. Not a forecast or a promise. [Entity name], [SEBI registration no.]</p>
+  <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4F4C4D">Shown in today's prices, with fees rising 8% a year. Assumes 9% a year before tax, with SIPs paid at month end. Not a forecast or a promise. [Entity name], [SEBI registration no.]</p>
 </div>
 </template>
 <script src="js/screen-runtime.js"></script>
@@ -116,7 +116,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { sip: 50000, step: 0 }; }
   renderVals() {
-    const TARGET = 14807000, SAVED = 3280000, RATE = 0.09, YEARS = 8, TODAY_FACTOR = 1.85093;
+    const TARGET = 8000000, SAVED = 3280000, RATE = 0.09, INFL = 0.08, YEARS = 8;
     const sip = Number(this.state.sip) || 0;
     const step = Number(this.state.step) || 0;
     const m = Math.pow(1 + RATE, 1 / 12) - 1;
@@ -124,9 +124,9 @@ class Component extends DCLogic {
     let v = SAVED;
     for (let i = 0; i < YEARS * 12; i++) {
       v = v * (1 + m) + sip * Math.pow(1 + step / 100, Math.floor(i / 12));
-      if ((i + 1) % 12 === 0) points.push(v);
+      if ((i + 1) % 12 === 0) points.push(v / Math.pow(1 + INFL, (i + 1) / 12));
     }
-    const proj = v;
+    const proj = points[points.length - 1];
     const cov = proj / TARGET;
     const money = (n) => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : '₹' + (n / 1e5).toFixed(1) + ' L';
     const rupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
@@ -149,9 +149,9 @@ class Component extends DCLogic {
       linePath: line, areaPath: area,
       targetY: ty.toFixed(1),
       targetLabelY: (ty - 6).toFixed(1),
-      chartLabel: 'Projected value grows to ' + money(proj) + ' by 2034, against a target of ₹1.48 Cr',
+      chartLabel: 'In today\u2019s prices, the goal could be worth ' + money(proj) + ' by 2034, against a target of ₹80 L',
       calloutText: short > 0
-        ? 'Short by ' + money(short) + ' in 2034, about ' + money(short / TODAY_FACTOR) + ' in today\u2019s money.'
+        ? 'Short by ' + money(short) + ' by 2034.'
         : 'This covers the goal, with ' + money(-short) + ' to spare.',
       calloutStyle: BOX + (short > 0 ? 'background: #FEF1E8; color: #B4480F' : 'background: #E8F6EC; color: #15803D'),
       onSip: (e) => this.setState({ sip: Number(e.target.value) || 0 }),

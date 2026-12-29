@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMS &amp; AIF · book a slot with Ananya · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+</style>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto">
+<nav class="proto-bar" aria-label="Prototype">
+  <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
+  <span class="proto-title">IP11 · PMS &amp; AIF · book a slot with Ananya</span>
+  <span class="proto-step"><a href="PlanSent.dc.html" aria-label="Previous screen: IP9 Talk to Ananya · book a call" title="IP9 Talk to Ananya · book a call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="CompareMF.dc.html" aria-label="Next screen: IP12 PMS, AIF or mutual fund?" title="IP12 PMS, AIF or mutual fund?"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+</nav>
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<template id="screen-template">
+<div style="width: 390px; height: 1450px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 36px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="PlanAmounts.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 500; color: #6E52FA; letter-spacing: 0.6px; text-transform: uppercase">PMS and AIF</div>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.4px">Talk to Ananya about going further</h1>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span style="width: 48px; height: 48px; border-radius: 24px; background: #F8F5FF; color: #6E52FA; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">AM</span>
+    <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Ananya Mehta, your RM</span><span style="font-size: 12px; color: #4F4C4D">NISM-certified for PMS and AIF · APRN [number]</span></span>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Why we think it's worth a talk</h2>
+  <div style="padding: 16px; border-radius: 16px; background: #F8F5FF; border: 1px solid #E4DCFF; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; gap: 10px; align-items: flex-start"><span style="font-size: 12px; font-weight: 600; color: #5300F4; width: 44px; flex: none; padding-top: 1px">PMS</span><span style="font-size: 13px; line-height: 1.5">Your ₹86.4 L in 16 stocks across 2 brokers could be run by a professional manager, in your own name. A PMS can take in shares you already hold.</span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding-top: 10px; border-top: 1px solid #E4DCFF"><span style="font-size: 12px; font-weight: 600; color: #5300F4; width: 44px; flex: none; padding-top: 1px">AIF</span><span style="font-size: 13px; line-height: 1.5">Your ₹22 L FD matures on 14 Nov and ₹27.4 L isn't linked to a goal. Private credit or pre-IPO funds could suit money you won't need for years.</span></div>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Can you invest?</h2>
+  <div style="padding: 0 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0"><span style="width: 22px; height: 22px; border-radius: 11px; background: #E8F6EC; color: #15803D; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Yes, on size</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">₹2.53 Cr invested. PMS starts at ₹50 L and AIFs at ₹1 Cr.</span></span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="width: 22px; height: 22px; border-radius: 11px; background: #E8F6EC; color: #15803D; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">✓</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Your profile fits</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">Moderately aggressive. Ananya checks each product suits you before you sign.</span></span></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #F0F0F3"><span style="width: 22px; height: 22px; border-radius: 11px; background: #FEF1E8; color: #B4480F; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">!</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Only money you won't need soon</span><span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">Your goal money stays in mutual funds. Education in 2034 stays where it is.</span></span></div>
+  </div>
+  <a href="CompareMF.dc.html" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; font-size: 14px; font-weight: 600; text-decoration: none">PMS, AIF or mutual fund? Compare<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+
+  <sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span id="topic-label" style="font-size: 14px; font-weight: 600">What would you like to discuss?</span>
+        <div role="radiogroup" aria-labelledby="topic-label" style="display: flex; gap: 8px">
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ t.checked }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span id="slot-label" style="font-size: 14px; font-weight: 600">Pick a slot · 45 minutes</span>
+        <div role="radiogroup" aria-labelledby="slot-label" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ s.checked }}" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="font-size: 13px; font-weight: 600">{{ s.day }}</span><span style="font-size: 12px; color: #4F4C4D">{{ s.time }}</span></button></sc-for>
+        </div>
+        <div role="radiogroup" aria-label="How to meet" style="display: flex; gap: 8px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ m.checked }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+        </div>
+      </div>
+      <button type="button" onClick="{{ book }}" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none; border: 0; font-family: inherit; cursor: pointer">Book slot</button>
+      <a href="PlanAmounts.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none; margin-top: -8px">Not now</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="padding: 16px; border-radius: 16px; background: #E8F6EC; display: flex; flex-direction: column; gap: 6px">
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #15803D"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Slot booked</span>
+        <span style="font-size: 14px; line-height: 1.5">{{ bookedText }}</span>
+      </div>
+      <h2 style="margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">After your call</h2>
+      <div style="padding: 16px; border-radius: 16px; border: 1px solid #E8E8EE; display: flex; flex-direction: column">
+    <div style="position: relative; display: flex; gap: 12px; padding-bottom: 18px"><span style="position: absolute; left: 13px; top: 32px; bottom: -4px; width: 2px; background: #E8E8EE"></span><span style="width: 28px; height: 28px; border-radius: 14px; background: #6E52FA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="display: flex; flex-direction: column; gap: 2px; padding-top: 4px; min-width: 0"><span style="font-size: 14px; font-weight: 500">Ananya shares 2 or 3 options</span><span style="font-size: 12px; line-height: 1.45; color: #757373">With fees, lock-in, tax and returns against the benchmark. Nothing to decide on the call.</span></span></div>
+    <div style="position: relative; display: flex; gap: 12px; padding-bottom: 18px"><span style="position: absolute; left: 13px; top: 32px; bottom: -4px; width: 2px; background: #E8E8EE"></span><span style="width: 28px; height: 28px; border-radius: 14px; border: 1px solid #DADADF; box-sizing: border-box; color: #757373; font-size: 12px; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="display: flex; flex-direction: column; gap: 2px; padding-top: 4px; min-width: 0"><span style="font-size: 14px; font-weight: 500">Suitability and eligibility</span><span style="font-size: 12px; line-height: 1.45; color: #757373">She records why a product suits you. For an AIF under ₹1 Cr you'd need accredited investor status.</span></span></div>
+    <div style="position: relative; display: flex; gap: 12px; padding-bottom: 18px"><span style="position: absolute; left: 13px; top: 32px; bottom: -4px; width: 2px; background: #E8E8EE"></span><span style="width: 28px; height: 28px; border-radius: 14px; border: 1px solid #DADADF; box-sizing: border-box; color: #757373; font-size: 12px; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="display: flex; flex-direction: column; gap: 2px; padding-top: 4px; min-width: 0"><span style="font-size: 14px; font-weight: 500">The fund manager's onboarding</span><span style="font-size: 12px; line-height: 1.45; color: #757373">KYC with the manager, then e-sign their agreement. For an AIF, the placement memorandum too. Fees are shown before you sign.</span></span></div>
+    <div style="position: relative; display: flex; gap: 12px; padding-bottom: 0"><span style="width: 28px; height: 28px; border-radius: 14px; border: 1px solid #DADADF; box-sizing: border-box; color: #757373; font-size: 12px; display: flex; align-items: center; justify-content: center; flex: none">4</span><span style="display: flex; flex-direction: column; gap: 2px; padding-top: 4px; min-width: 0"><span style="font-size: 14px; font-weight: 500">Money moves</span><span style="font-size: 12px; line-height: 1.45; color: #757373">A PMS can take in your shares. An AIF calls money in parts.</span></span></div>
+      </div>
+      <a href="PlanAmounts.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Back to my goals</a>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { topic: 'both', slot: 'tue', mode: 'video', booked: false }; }
+  renderVals() {
+    const s = this.state;
+    const on = 'border: 2px solid #6E52FA; background: #F8F5FF', off = 'border: 1px solid #DADADF; background: #FFFFFF';
+    const chip = (sel) => 'height: 40px; padding: 0 14px; border-radius: 100px; box-sizing: border-box; font-family: inherit; font-size: 14px; font-weight: 500; color: #231F20; cursor: pointer; ' + (sel ? on : off);
+    const T = [['pms', 'PMS'], ['aif', 'AIF'], ['both', 'Both']];
+    const S = [['tue', 'Tue 29 Oct', '11:00 AM'], ['wed', 'Wed 30 Oct', '4:00 PM'], ['sat', 'Sat 2 Nov', '10:30 AM']];
+    const M = [['video', 'Video call'], ['phone', 'Phone call']];
+    const slot = S.find((x) => x[0] === s.slot), topic = T.find((x) => x[0] === s.topic), mode = M.find((x) => x[0] === s.mode);
+    return {
+      topics: T.map(([id, label]) => ({ label: label, checked: s.topic === id ? 'true' : 'false', style: chip(s.topic === id), pick: () => this.setState({ topic: id }) })),
+      slots: S.map(([id, day, time]) => ({ day: day, time: time, checked: s.slot === id ? 'true' : 'false', pick: () => this.setState({ slot: id }),
+        style: 'min-height: 56px; padding: 6px; border-radius: 12px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: inherit; color: #231F20; cursor: pointer; ' + (s.slot === id ? on : off) })),
+      modes: M.map(([id, label]) => ({ label: label, checked: s.mode === id ? 'true' : 'false', style: chip(s.mode === id), pick: () => this.setState({ mode: id }) })),
+      booked: s.booked, notBooked: !s.booked, book: () => this.setState({ booked: true }),
+      bookedText: slot[1] + ', ' + slot[2] + ' · ' + mode[1].toLowerCase() + ' with Ananya about ' + (topic[0] === 'both' ? 'PMS and AIF' : topic[1]) + '. You\'ll get a calendar invite.'
+    };
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>
