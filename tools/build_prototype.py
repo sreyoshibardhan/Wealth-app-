@@ -34,6 +34,51 @@ def split_title(title):
     return (m.group(1), m.group(2)) if m else ("", title)
 
 
+# "All screens" sits beside the theme button in the app header (same look as that button).
+PALETTE = re.compile(r'(<a href="ThemePicker\.dc\.html" aria-label="Change theme" style="([^"]*)">.*?</a>)', re.S)
+SCREENS_BTN = ('<a href="index.html" aria-label="All screens" title="All screens" style="{style}">'
+               '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+               '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect>'
+               '<rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"></rect></svg></a>')
+
+# The bottom tab bar (Portfolio, Explore, Inbox) stays on screen for every in-app page.
+# Same inline styles as the screens' own bar, so the app themes restyle it too.
+TAB_SECTIONS = ("3b", "4", "4b", "5", "6", "Theme switcher")
+NO_TABS = {"RMPlanReview.dc.html", "RMLeads.dc.html"}  # the RM's own app, not the client's
+EXPLORE_TAB = {"Explore", "Deal", "MFDiscover", "MFBuyFund", "MFOrder", "MFPay", "MFOrderDone", "PMSDetail",
+               "PMSOnboard", "AIFDetail", "AIFCommit", "CompareMF", "RiskMismatch"}
+INBOX_TAB = {"Inbox", "Reco", "Executed"}
+NO_ACTIVE_TAB = {"Me", "ThemePicker", "ThemeHome"}
+TAB_ICONS = {
+    "Portfolio": '<path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path>',
+    "Explore": '<circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path>',
+    "Inbox": '<path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"></path>',
+}
+
+
+def tab_for(file):
+    name = file[:-8]
+    if name in NO_ACTIVE_TAB:
+        return ""
+    if name in EXPLORE_TAB:
+        return "Explore"
+    if name in INBOX_TAB:
+        return "Inbox"
+    return "Portfolio"
+
+
+def tab_bar(active):
+    items = []
+    for label, href in (("Portfolio", "Home.dc.html"), ("Explore", "Explore.dc.html"), ("Inbox", "Inbox.dc.html")):
+        on = label == active
+        style = ("background: #EDEDED; border-radius: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #6E52FA; font-size: 10px; font-weight: 600"
+                 if on else "display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500")
+        items.append(f'<a href="{href}"{" aria-current=\"page\"" if on else ""} style="{style}">'
+                     f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none">{TAB_ICONS[label]}</svg>{label}</a>')
+    return ('<nav class="proto-tabs" aria-label="Main" style="height: 62px; box-sizing: border-box; padding: 8px; background: rgba(244, 244, 244, 0.94); border: 1px solid #FFFFFF; border-radius: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">'
+            + "".join(items) + "</nav>")
+
+
 def sections(canvas):
     """Sections in canvas order, Phase 1 first, then theme explorations: [{title, sub, notes, screens:[file…]}]."""
     out = []
@@ -90,18 +135,15 @@ def parse_screen(src):
     }
 
 
-def screen_page(file, scr, board_title, prev_file, next_file, prev_title, next_title):
+def screen_page(file, scr, board_title, prev_file, next_file, prev_title, next_title, tabs=None):
     code, name = split_title(board_title)
     body = scr["body"].replace(LOGO_BLOB, LOGO_PATH)
+    body = PALETTE.sub(lambda m: m.group(1) + " " + SCREENS_BTN.format(style=m.group(2)), body)
     js = scr["code"].replace(LOGO_BLOB, LOGO_PATH)
     if "</script" in js.lower() or "</template" in body.lower():
         raise SystemExit(f"{file}: cannot embed safely")
     props = json.dumps(scr["props"], ensure_ascii=False).replace("</", "<\\/")
-    step_prev = (f'<a href="{prev_file}" aria-label="Previous screen: {html.escape(prev_title)}" title="{html.escape(prev_title)}">{ARROW_L}</a>'
-                 if prev_file else f'<span aria-hidden="true">{ARROW_L}</span>')
-    step_next = (f'<a href="{next_file}" aria-label="Next screen: {html.escape(next_title)}" title="{html.escape(next_title)}">{ARROW_R}</a>'
-                 if next_file else f'<span aria-hidden="true">{ARROW_R}</span>')
-    label = html.escape(f"{code} · {name}" if code else name)
+    has_tabs = tabs is not None
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -115,15 +157,11 @@ def screen_page(file, scr, board_title, prev_file, next_file, prev_title, next_t
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
-<body class="proto">
-<nav class="proto-bar" aria-label="Prototype">
-  <a class="proto-home" href="index.html">{GRID}<span>All screens</span></a>
-  <span class="proto-title">{label}</span>
-  <span class="proto-step">{step_prev}{step_next}</span>
-</nav>
+<body class="proto{' has-tabs' if has_tabs else ''}">
 <main class="proto-stage">
   <div id="screen-root" class="proto-screen" data-width="{scr["width"]}" style="width: {scr["width"]}px"></div>
 </main>
+{tab_bar(tabs) if has_tabs else ''}
 <template id="screen-template">
 {body}
 </template>
@@ -190,7 +228,7 @@ def index_page(secs, boards, thumbs, first):
   <div class="ix-meta">{total} screens in {len(secs)} sections. The prototype remembers where you are in the journey on this device, so Portfolio and Goals open the right screen for that moment. Start from the welcome screen to begin again.</div>
   <nav class="ix-toc" aria-label="Sections">{"".join(toc)}</nav>
   {"".join(parts)}
-  <footer class="ix-foot">Built from the "Wealth App — Client Mobile Flow" design canvas. Screens use sample figures; fees, tax lines, product names, investor-profile questions and scoring are placeholders for compliance to confirm. Use the arrows at the top of each screen to step through in order, or tap inside the screen to follow the flow.</footer>
+  <footer class="ix-foot">Built from the "Wealth App — Client Mobile Flow" design canvas. Screens use sample figures; fees, tax lines, product names, investor-profile questions and scoring are placeholders for compliance to confirm. Tap inside a screen to follow the flow. The tab bar at the bottom goes to Portfolio, Explore and Inbox, back buttons return to the screen you came from, and the grid button beside the theme button on Home brings you back to this list.</footer>
 </main>
 </body>
 </html>
@@ -225,6 +263,7 @@ def main():
     boards = canvas["boards"]
     secs = sections(canvas)
     order = [f for s in secs for f in s["screens"]]
+    tabbed = {f for s in secs if str(s.get("title", "")).startswith(TAB_SECTIONS) for f in s["screens"]} - NO_TABS
     # app themes: one stylesheet and one small script, shared by every screen
     for name, dest in (("theme.css", "css/themes.css"), ("theme.js", "js/theme.js")):
         if os.path.exists(os.path.join(src_dir, name)):
@@ -236,6 +275,7 @@ def main():
         page = screen_page(
             f, scr, boards[f]["title"], prev_f, next_f,
             boards[prev_f]["title"] if prev_f else "", boards[next_f]["title"] if next_f else "",
+            tabs=tab_for(f) if f in tabbed else None,
         )
         with open(os.path.join(out_dir, f), "w", encoding="utf-8") as fh:
             fh.write(page)

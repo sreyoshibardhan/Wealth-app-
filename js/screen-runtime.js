@@ -321,6 +321,15 @@
   }
   function setStage(s) { try { if (s) localStorage.setItem(STAGE_KEY, s); else localStorage.removeItem(STAGE_KEY); } catch (e) {} }
 
+  function cameFromScreen() {
+    var ref = document.referrer || '';
+    if (!ref || history.length < 2) return false;
+    try {
+      var u = new URL(ref);
+      return u.origin === location.origin && /\.dc\.html$/.test(u.pathname) && u.pathname !== location.pathname;
+    } catch (e) { return false; }
+  }
+
   function initStage() {
     var page = (location.pathname.split('/').pop() || '').split('?')[0];
     var asked = new URLSearchParams(location.search).get('stage');
@@ -329,9 +338,16 @@
     if (sets && (page === 'Main.dc.html' || (RANK[sets] || 0) >= (RANK[getStage()] || 0))) setStage(sets);
     if (page === 'HomeStart.dc.html' && !getStage()) setStage('new');
     document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('#screen-root a[href]') : null;
+      var a = e.target && e.target.closest ? e.target.closest('#screen-root a[href], .proto-tabs a[href]') : null;
       if (!a) return;
       var href = a.getAttribute('href');
+      // A back button returns to the screen you came from, like the app's back would.
+      // Opened straight from the screen list, it goes to the screen it names instead.
+      if (/^Back/.test(a.getAttribute('aria-label') || '') && cameFromScreen()) {
+        e.preventDefault();
+        history.back();
+        return;
+      }
       var map = ROUTES[getStage()];
       if (map && map[href]) {
         e.preventDefault();

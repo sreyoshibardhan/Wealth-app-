@@ -17,9 +17,9 @@ What's in it: 82 screens in 9 sections:
 - inbox, recommendations, explore and profile;
 - buying and selling mutual funds, PMS and AIF.
 
-`index.html` lists every screen. Each screen has a small bar on top with **All screens** and previous / next
-arrows that step through the screens in canvas order. Tap inside a screen to follow the flow the way a
-client would.
+`index.html` lists every screen. Tap inside a screen to follow the flow the way a client would. In the app
+screens the bottom tab bar (Portfolio, Explore, Inbox) always stays on screen, back buttons return to the screen
+you came from, and the grid button beside the theme button in the Home header brings you back to the list.
 
 The prototype remembers where the client is in the journey (before a plan, plan ready but not started, plan started) on this device, so shared buttons like Portfolio and the Goals tab open the screen that fits that moment. "Start from the welcome screen" on the index begins again.
 
