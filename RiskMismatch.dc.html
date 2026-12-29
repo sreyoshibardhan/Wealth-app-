@@ -10,13 +10,15 @@
 body{margin:0}
 a{color:#6E52FA}a:hover{color:#5300F4}
 </style>
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
 <body class="proto">
 <nav class="proto-bar" aria-label="Prototype">
   <a class="proto-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>All screens</span></a>
   <span class="proto-title">50b Risk mismatch · execution-only confirmation</span>
-  <span class="proto-step"><a href="Orders.dc.html" aria-label="Previous screen: 64 Orders" title="64 Orders"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="ThemeHome.dc.html" aria-label="Next screen: T1 Home · tap a swatch at the top to switch theme" title="T1 Home · tap a swatch at the top to switch theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
+  <span class="proto-step"><a href="Orders.dc.html" aria-label="Previous screen: 64 Orders" title="64 Orders"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><a href="ThemeHome.dc.html" aria-label="Next screen: T1 Home · pick a theme from the dropdown and tap Apply" title="T1 Home · pick a theme from the dropdown and tap Apply"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a></span>
 </nav>
 <main class="proto-stage">
   <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
@@ -52,7 +54,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
     <span style="font-size: 14px; font-weight: 600">Want it anyway?</span>
     <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer">
       <input type="checkbox" checked="{{ ok }}" onChange="{{ onOk }}" style="width: 22px; height: 22px; margin: 0; flex: none; accent-color: #B4480F">
-      <span style="font-size: 13px; line-height: 1.5">I'm choosing this fund myself. Pocketful told me it doesn't suit my risk profile, and I want to go ahead as an execution-only order.</span>
+      <span style="font-size: 13px; line-height: 1.5">I'm choosing this fund myself. I was told it doesn't suit my risk profile, and I want to go ahead as an execution-only order.</span>
     </label>
     <a href="{{ href }}" aria-disabled="{{ off }}" style="{{ btn }}">Invest anyway</a>
     <span style="font-size: 12px; line-height: 1.45; color: #4F4C4D">No RM advice is recorded on execution-only orders. Your confirmation is saved with the order.</span>

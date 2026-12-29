@@ -10,6 +10,8 @@
 body{margin:0}
 a{color:#6E52FA}a:hover{color:#5300F4}
 </style>
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
 <body class="proto">
@@ -244,14 +246,14 @@ class Component extends DCLogic {
       { id: 'nip', name: 'Nippon India Small Cap', meta: 'Mutual fund · Groww', v: 2610000, def: 'legacy' },
       { id: 'nasdaq', name: 'Motilal Oswal Nasdaq 100 FoF', meta: 'Mutual fund · Zerodha', v: 210000, def: 'legacy' },
       { id: 'nps', name: 'NPS', meta: 'Tier I and II', v: 1860000, def: 'retire', locked: true },
-      { id: 'ppfc', name: 'Parag Parikh Flexi Cap', meta: 'Mutual fund · Pocketful', v: 2840000, def: 'retire' },
+      { id: 'ppfc', name: 'Parag Parikh Flexi Cap', meta: 'Mutual fund · this app', v: 2840000, def: 'retire' },
       { id: 'stk2', name: 'Stocks', meta: '₹40 L of your ₹86.4 L', v: 4000000, def: 'retire' },
       { id: 'axis', name: 'Axis Bluechip', meta: 'Mutual fund · direct', v: 980000, def: 'retire' },
       { id: 'icici', name: 'ICICI Pru Bluechip', meta: 'Mutual fund · direct', v: 740000, def: 'retire' },
       { id: 'mirae', name: 'Mirae Asset Large & Midcap', meta: 'Mutual fund · Zerodha', v: 1820000, def: 'edu' },
-      { id: 'hdfcmc', name: 'HDFC Mid Cap Opportunities', meta: 'Mutual fund · Pocketful', v: 1460000, def: 'edu' },
+      { id: 'hdfcmc', name: 'HDFC Mid Cap Opportunities', meta: 'Mutual fund · this app', v: 1460000, def: 'edu' },
       { id: 'fd', name: 'Fixed deposit and RD', meta: 'HDFC Bank', v: 2200000, def: 'none' },
-      { id: 'sbistd', name: 'SBI Short Term Debt', meta: 'Mutual fund · Pocketful', v: 420000, def: 'none' },
+      { id: 'sbistd', name: 'SBI Short Term Debt', meta: 'Mutual fund · this app', v: 420000, def: 'none' },
       { id: 'liq', name: 'HDFC Liquid', meta: 'Mutual fund · Groww', v: 120000, def: 'none' }
     ];
     const linkOf = (h) => s.link[h.id] || h.def;

@@ -13,7 +13,7 @@ What's in it: 82 screens in 9 sections:
 - the portfolio tabs;
 - goals after the plan: tracking, what-if sliders and adding a goal, plus portfolio health;
 - the RM app (internal): approving AI plans and PMS/AIF leads;
-- app themes: Classic, Emerald Vault, Ascend and Noir, switchable from the top of Home or Profile › App theme;
+- app themes: Classic, Emerald Vault, Ascend and Noir. Pick one from the dropdown at the top of Home or in Profile › App theme, tap Apply, and every screen switches (saved in the browser; css/themes.css and js/theme.js);
 - inbox, recommendations, explore and profile;
 - buying and selling mutual funds, PMS and AIF.
 

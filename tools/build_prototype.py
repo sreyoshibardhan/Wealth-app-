@@ -10,6 +10,7 @@ canvas). The output is plain HTML/CSS/JS that any static host (Vercel, Netlify, 
 as is. The "Phase 1" page and the theme explorations are built; parked copies and the v0 page are left out.
 With --thumbs, screenshots for the index are taken with Playwright (pip install playwright).
 """
+import shutil
 import html
 import json
 import os
@@ -110,6 +111,8 @@ def screen_page(file, scr, board_title, prev_file, next_file, prev_title, next_t
 <link rel="icon" href="{LOGO_PATH}">
 <link rel="stylesheet" href="css/fonts.css">
 {scr["helmet"]}
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
 <body class="proto">
@@ -222,6 +225,10 @@ def main():
     boards = canvas["boards"]
     secs = sections(canvas)
     order = [f for s in secs for f in s["screens"]]
+    # app themes: one stylesheet and one small script, shared by every screen
+    for name, dest in (("theme.css", "css/themes.css"), ("theme.js", "js/theme.js")):
+        if os.path.exists(os.path.join(src_dir, name)):
+            shutil.copyfile(os.path.join(src_dir, name), os.path.join(out_dir, dest))
     for i, f in enumerate(order):
         scr = parse_screen(open(os.path.join(src_dir, f), encoding="utf-8").read())
         prev_f = order[i - 1] if i > 0 else None

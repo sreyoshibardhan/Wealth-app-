@@ -10,6 +10,8 @@
 body{margin:0}
 a{color:#6E52FA}a:hover{color:#5300F4}
 </style>
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
 <body class="proto">
@@ -59,7 +61,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 
   <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer">
     <input type="checkbox" checked="{{ agreed }}" onChange="{{ onAgree }}" style="width: 22px; height: 22px; margin: 0; flex: none; accent-color: #6E52FA">
-    <span style="font-size: 13px; line-height: 1.5">I've read the scheme documents and <a href="WhatWeEarn.dc.html">what Pocketful earns</a>. I understand mutual funds carry market risk and returns aren't guaranteed.</span>
+    <span style="font-size: 13px; line-height: 1.5">I've read the scheme documents and <a href="WhatWeEarn.dc.html">what we earn</a>. I understand mutual funds carry market risk and returns aren't guaranteed.</span>
   </label>
 
   <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
@@ -82,7 +84,7 @@ class Component extends DCLogic {
       { title: 'Risk profile', text: 'Moderately aggressive · valid until Oct 2027', done: true },
       { title: 'FATCA declaration', text: 'Indian tax resident only · declared', done: true },
       { title: s.nominee ? (s.nominee === 'add' ? 'Nominee added' : 'Opted out of nomination') : 'Nominee for 2 folios',
-        text: s.nominee ? (s.nominee === 'add' ? 'Priya Sharma (spouse), 100%, on all your Pocketful folios.' : 'You can add a nominee any time from Profile.') : 'Your HDFC and SBI folios have no nominee. Add one, or opt out.',
+        text: s.nominee ? (s.nominee === 'add' ? 'Priya Sharma (spouse), 100%, on all your folios in this app.' : 'You can add a nominee any time from Profile.') : 'Your HDFC and SBI folios have no nominee. Add one, or opt out.',
         done: !!s.nominee, action: 'Add nominee', alt: 'Opt out', doIt: () => this.setState({ nominee: 'add' }), doAlt: () => this.setState({ nominee: 'out' }) },
       { title: s.autopay ? 'Autopay set up' : 'Autopay for new SIPs', text: s.autopay ? 'UPI autopay up to ₹1,00,000 a month from HDFC Bank ••4521.' : 'New SIPs need an autopay mandate up to ₹1,00,000 a month from HDFC Bank ••4521.',
         done: s.autopay, action: 'Set up with UPI', doIt: () => this.setState({ autopay: true }) }

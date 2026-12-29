@@ -12,6 +12,8 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 [data-scroll]{scrollbar-width:none}
 [data-scroll]::-webkit-scrollbar{display:none}
 </style>
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/prototype.css">
 </head>
 <body class="proto">
@@ -78,7 +80,7 @@ a{color:#6E52FA}a:hover{color:#5300F4}
           </sc-if>
           <a href="MFDiscover.dc.html" style="padding: 14px 0; border-top: 1px solid #F0F0F3; font-size: 14px; font-weight: 600; text-decoration: none">{{ cat.more }}</a>
         </div>
-        <p style="margin: 0 20px; font-size: 12px; line-height: 1.45; color: #757373">Picked by our AI from Pocketful's curated fund list. Updated when your holdings change.</p>
+        <p style="margin: 0 20px; font-size: 12px; line-height: 1.45; color: #757373">Picked by our AI from our curated fund list. Updated when your holdings change.</p>
       </section>
     </sc-if>
 
@@ -211,7 +213,7 @@ class Component extends DCLogic {
     };
     const FUNDS = {
       gold: { label: 'Gold', need: 'add', note: 'Gold is 1% of your investments. Your profile suits about 4%, to soften falls in shares.', list: [
-        ['SBI Gold Fund', 'High risk', '18.9%', 'IN YOUR PLAN', 'Low cost, and you can switch into it on Pocketful'],
+        ['SBI Gold Fund', 'High risk', '18.9%', 'IN YOUR PLAN', 'Low cost, and you can invest in it right here'],
         ['HDFC Gold ETF Fund of Fund', 'High risk', '18.7%', '', 'Tracks the gold price closely'],
         ['Nippon India Gold Savings', 'High risk', '18.6%', '', 'A similar option, slightly higher cost']] },
       debt: { label: 'Debt', need: 'add', note: 'Debt and cash are 24% of your investments. Your education goal needs more safety as 2034 gets closer.', list: [
