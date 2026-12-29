@@ -282,7 +282,8 @@
   function fitToViewport(root, width) {
     function fit() {
       var avail = document.documentElement.clientWidth;
-      root.style.zoom = avail < width ? String(avail / width) : '';
+      // On a phone the screen fills the width exactly (no strips at the sides); on a larger window it stays phone-sized.
+      root.style.zoom = (avail < width || avail <= 480) ? String(avail / width) : '';
     }
     fit();
     window.addEventListener('resize', fit);

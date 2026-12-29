@@ -43,7 +43,7 @@ SCREENS_BTN = ('<a href="index.html" aria-label="All screens" title="All screens
 
 # The bottom tab bar (Portfolio, Explore, Inbox) stays on screen for every in-app page.
 # Same inline styles as the screens' own bar, so the app themes restyle it too.
-TAB_SECTIONS = ("3b", "4", "4b", "5", "6", "Theme switcher")
+CONCEPT_SECTION = re.compile(r"^[ABC] · ")
 NO_TABS = {"RMPlanReview.dc.html", "RMLeads.dc.html"}  # the RM's own app, not the client's
 EXPLORE_TAB = {"Explore", "Deal", "MFDiscover", "MFBuyFund", "MFOrder", "MFPay", "MFOrderDone", "PMSDetail",
                "PMSOnboard", "AIFDetail", "AIFCommit", "CompareMF", "RiskMismatch"}
@@ -148,7 +148,7 @@ def screen_page(file, scr, board_title, prev_file, next_file, prev_title, next_t
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(name)} · Pocketful Wealth prototype</title>
 <link rel="icon" href="{LOGO_PATH}">
 <link rel="stylesheet" href="css/fonts.css">
@@ -263,7 +263,8 @@ def main():
     boards = canvas["boards"]
     secs = sections(canvas)
     order = [f for s in secs for f in s["screens"]]
-    tabbed = {f for s in secs if str(s.get("title", "")).startswith(TAB_SECTIONS) for f in s["screens"]} - NO_TABS
+    # every screen of the app gets the tab bar; the theme concept boards keep their own bars
+    tabbed = {f for s in secs if not CONCEPT_SECTION.match(str(s.get("title", ""))) for f in s["screens"]} - NO_TABS
     # app themes: one stylesheet and one small script, shared by every screen
     for name, dest in (("theme.css", "css/themes.css"), ("theme.js", "js/theme.js")):
         if os.path.exists(os.path.join(src_dir, name)):

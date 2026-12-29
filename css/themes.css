@@ -2,6 +2,15 @@
    Each theme remaps the colours the screens use inline; !important lets these win over inline styles. */
 
 /* ---------- vault ---------- */
+html[data-theme="vault"], html[data-theme="vault"] body {
+  background: #051510 !important;
+  color-scheme: dark;
+  scrollbar-color: rgba(255,255,255,0.18) transparent;
+}
+html[data-theme="vault"] .proto-screen {
+  background: #051510 !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06) !important;
+}
 html[data-theme="vault"] [style*="background: #FFFFFF"],
 html[data-theme="vault"] [style*="background: rgb(255, 255, 255)"],
 html[data-theme="vault"] [style*="background:#FFFFFF"],
@@ -333,6 +342,15 @@ html[data-theme="vault"] select option { background: #0B2A21; color: #F3EEE2; }
 html[data-theme="vault"] input[type="checkbox"], html[data-theme="vault"] input[type="radio"], html[data-theme="vault"] input[type="range"] { accent-color: #CDAE62; }
 
 /* ---------- ascend ---------- */
+html[data-theme="ascend"], html[data-theme="ascend"] body {
+  background: #0A0B0D !important;
+  color-scheme: dark;
+  scrollbar-color: rgba(255,255,255,0.18) transparent;
+}
+html[data-theme="ascend"] .proto-screen {
+  background: #0A0B0D !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06) !important;
+}
 html[data-theme="ascend"] [style*="background: #FFFFFF"],
 html[data-theme="ascend"] [style*="background: rgb(255, 255, 255)"],
 html[data-theme="ascend"] [style*="background:#FFFFFF"],
@@ -664,6 +682,15 @@ html[data-theme="ascend"] select option { background: #131517; color: #F4F1EA; }
 html[data-theme="ascend"] input[type="checkbox"], html[data-theme="ascend"] input[type="radio"], html[data-theme="ascend"] input[type="range"] { accent-color: #E2C99A; }
 
 /* ---------- noir ---------- */
+html[data-theme="noir"], html[data-theme="noir"] body {
+  background: #0B0A0A !important;
+  color-scheme: dark;
+  scrollbar-color: rgba(255,255,255,0.18) transparent;
+}
+html[data-theme="noir"] .proto-screen {
+  background: #0B0A0A !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06) !important;
+}
 html[data-theme="noir"] [style*="background: #FFFFFF"],
 html[data-theme="noir"] [style*="background: rgb(255, 255, 255)"],
 html[data-theme="noir"] [style*="background:#FFFFFF"],
