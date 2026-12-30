@@ -353,6 +353,13 @@ html[data-theme="vault"] [fill="#EFEAFF"] {
 html[data-theme="vault"] [fill="#E8F6EC"] {
   fill: rgba(127,211,169,0.14);
 }
+html[data-theme="vault"] [fill="#FFFFFF"] {
+  fill: #0C2A22;
+}
+html[data-theme="vault"] [fill="#E4DCFF"],
+html[data-theme="vault"] [fill="#C4B8FD"] {
+  fill: rgba(205,174,98,0.38);
+}
 html[data-theme="vault"] [stroke="#E4DCFF"] {
   stroke: rgba(205,174,98,0.38);
 }
@@ -718,6 +725,13 @@ html[data-theme="ascend"] [fill="#EFEAFF"] {
 html[data-theme="ascend"] [fill="#E8F6EC"] {
   fill: rgba(67,214,160,0.14);
 }
+html[data-theme="ascend"] [fill="#FFFFFF"] {
+  fill: #17191C;
+}
+html[data-theme="ascend"] [fill="#E4DCFF"],
+html[data-theme="ascend"] [fill="#C4B8FD"] {
+  fill: rgba(226,201,154,0.36);
+}
 html[data-theme="ascend"] [stroke="#E4DCFF"] {
   stroke: rgba(226,201,154,0.36);
 }
@@ -1082,6 +1096,13 @@ html[data-theme="noir"] [fill="#EFEAFF"] {
 }
 html[data-theme="noir"] [fill="#E8F6EC"] {
   fill: rgba(143,209,168,0.13);
+}
+html[data-theme="noir"] [fill="#FFFFFF"] {
+  fill: #151313;
+}
+html[data-theme="noir"] [fill="#E4DCFF"],
+html[data-theme="noir"] [fill="#C4B8FD"] {
+  fill: rgba(200,180,138,0.34);
 }
 html[data-theme="noir"] [stroke="#E4DCFF"] {
   stroke: rgba(200,180,138,0.34);
