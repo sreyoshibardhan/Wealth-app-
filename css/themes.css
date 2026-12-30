@@ -1116,6 +1116,3 @@ html[data-theme="noir"] input[type="range"]::-moz-range-thumb { border-color: #C
 html[data-theme="noir"] input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(200,180,138,0.34) !important; }
 html[data-theme="noir"] select option { background: #141212; color: #EEE7DA; }
 html[data-theme="noir"] input[type="checkbox"], html[data-theme="noir"] input[type="radio"], html[data-theme="noir"] input[type="range"] { accent-color: #C8B48A; }
-
-/* ---------- every theme: a phone screen played full window stays centred and fits narrow phones ---------- */
-#dc-root > .sc-host > div { margin-left: auto; margin-right: auto; max-width: 100%; }

@@ -45,10 +45,9 @@ SCREENS_BTN = ('<a href="index.html" aria-label="All screens" title="All screens
 # Same inline styles as the screens' own bar, so the app themes restyle it too.
 CONCEPT_SECTION = re.compile(r"^[ABC] · ")
 NO_TABS = {"RMPlanReview.dc.html", "RMLeads.dc.html"}  # the RM's own app, not the client's
-# sign-up, linking and the plan questionnaire are step-by-step flows: no tab bar, so nothing covers their buttons
+# sign-up and account linking happen before there is an account: no tab bar there
 FLOW_SECTION = re.compile(r"^([123] · |Existing Pocketful user)")
-FLOW_SCREENS = {f + ".dc.html" for f in ("PersonaIntro", "PersonaGoals", "PersonaSituation", "PersonaRisk", "PersonaResult", "PlanAmounts",
-                                         "GoalApprove", "PlanApproval", "PlanApproved", "BeforeStart", "GoalStatus", "PlanSent")}
+FLOW_SCREENS = set()
 EXPLORE_TAB = {"Explore", "MFStartEmpty", "ExploreStart", "ExploreMF", "ExploreMFNew", "MFSearch", "MFCollection", "MFHoldings", "MFWatchlist", "Deal", "MFDiscover", "MFBuyFund", "MFOrder", "MFPay", "MFOrderDone", "PMSDetail",
                "PMSOnboard", "AIFDetail", "AIFCommit", "CompareMF", "RiskMismatch"}
 INBOX_TAB = {"Inbox", "Reco", "Executed"}

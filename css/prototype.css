@@ -86,3 +86,6 @@ body.has-tabs .proto-screen nav[aria-label="Main"] { display: none !important; }
   .ix h1 { font-size: 28px; }
   .ix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+
+/* a screen's pinned button stays above the tab bar */
+body.has-tabs [data-pin="cta"] { padding-bottom: 100px !important; }
