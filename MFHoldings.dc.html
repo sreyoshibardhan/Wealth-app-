@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fund holdings and sectors · Pocketful Wealth prototype</title>
+<link rel="icon" href="assets/pocketful-logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+body{margin:0}
+a{color:#6E52FA}a:hover{color:#5300F4}
+[data-scroll]{scrollbar-width:none}
+[data-scroll]::-webkit-scrollbar{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:#E8E8EE;outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:10px;background:#FFFFFF;border:2px solid #6E52FA;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:8px;background:#FFFFFF;border:2px solid #6E52FA;cursor:pointer}
+input::placeholder{color:#757373}
+</style>
+<link rel="stylesheet" href="css/themes.css">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body class="proto has-tabs">
+<main class="proto-stage">
+  <div id="screen-root" class="proto-screen" data-width="390" style="width: 390px"></div>
+</main>
+<nav class="proto-tabs" aria-label="Main" style="height: 62px; box-sizing: border-box; padding: 8px; background: rgba(244, 244, 244, 0.94); border: 1px solid #FFFFFF; border-radius: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>Portfolio</a><a href="Explore.dc.html" aria-current="page" style="background: #EDEDED; border-radius: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #6E52FA; font-size: 10px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>Explore</a><a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>Inbox</a></nav>
+<template id="screen-template">
+<div style="width: 390px; height: 1380px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden; font-variant-numeric: tabular-nums">
+<div style="height: 56px; padding: 0 12px 0 8px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #F0F0F3"><a href="MFBuyFund.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 18l-6-6 6-6"></path></svg></a><h1 style="margin: 0; flex: 1; min-width: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Holdings</h1></div>
+<div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 4px">
+  <span style="font-size: 16px; font-weight: 600; line-height: 1.35">HDFC Index Fund Nifty 50 Plan</span>
+  <span style="font-size: 13px; color: #757373">50 stocks, as of 30 Sep. Top 10 make up 56%.</span>
+</div>
+<div role="tablist" aria-label="View" style="margin: 16px 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #F4F4F4">
+  <button type="button" role="tab" aria-selected="{{ stocksSel }}" onClick="{{ showStocks }}" style="{{ stocksStyle }}">Stocks</button>
+  <button type="button" role="tab" aria-selected="{{ sectorsSel }}" onClick="{{ showSectors }}" style="{{ sectorsStyle }}">Sectors</button>
+</div>
+<div style="padding: 8px 20px 140px; display: flex; flex-direction: column">
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="15">
+    <div style="{{ r.rowStyle }}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">{{ r.name }}</span><span style="font-size: 12px; color: #757373">{{ r.tag }}</span></span><span style="font-size: 14px; font-weight: 600">{{ r.pctText }}</span></div>
+      <span style="height: 4px; border-radius: 2px; background: #F0F0F3; display: block"><span style="{{ r.bar }}"></span></span>
+    </div>
+  </sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 28px; background: #FFFFFF; border-top: 1px solid #F0F0F3; display: flex; gap: 12px"><a href="MFOrder.dc.html" style="flex: 1; height: 52px; border-radius: 12px; border: 1px solid #DADADF; color: #231F20; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">One-time</a><a href="MFOrder.dc.html" style="flex: 1; height: 52px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Start SIP</a></div>
+</div>
+</template>
+<script src="js/screen-runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 'stocks' }; }
+  renderVals() {
+    const s = this.state;
+    const STOCKS = [{"name": "HDFC Bank", "tag": "Banks", "pct": 13.0}, {"name": "ICICI Bank", "tag": "Banks", "pct": 8.9}, {"name": "Reliance Industries", "tag": "Oil and gas", "pct": 8.3}, {"name": "Infosys", "tag": "IT", "pct": 5.0}, {"name": "Bharti Airtel", "tag": "Telecom", "pct": 4.6}, {"name": "Larsen & Toubro", "tag": "Construction", "pct": 3.9}, {"name": "ITC", "tag": "Consumer goods", "pct": 3.6}, {"name": "Tata Consultancy Services", "tag": "IT", "pct": 3.0}, {"name": "Axis Bank", "tag": "Banks", "pct": 3.0}, {"name": "Kotak Mahindra Bank", "tag": "Banks", "pct": 2.8}, {"name": "State Bank of India", "tag": "Banks", "pct": 2.8}, {"name": "Mahindra & Mahindra", "tag": "Auto", "pct": 2.5}, {"name": "Bajaj Finance", "tag": "Finance", "pct": 2.2}, {"name": "Hindustan Unilever", "tag": "Consumer goods", "pct": 1.9}, {"name": "Sun Pharmaceutical", "tag": "Healthcare", "pct": 1.6}], SECTORS = [{"name": "Financial services", "tag": "", "pct": 37.6}, {"name": "Information technology", "tag": "", "pct": 10.8}, {"name": "Oil, gas and energy", "tag": "", "pct": 10.1}, {"name": "Consumer goods", "tag": "", "pct": 8.9}, {"name": "Automobiles", "tag": "", "pct": 7.2}, {"name": "Telecom", "tag": "", "pct": 4.6}, {"name": "Construction", "tag": "", "pct": 3.9}, {"name": "Healthcare", "tag": "", "pct": 3.8}, {"name": "Metals", "tag": "", "pct": 3.4}, {"name": "Others", "tag": "", "pct": 9.7}];
+    const list = s.view === 'stocks' ? STOCKS : SECTORS;
+    const max = Math.max.apply(null, list.map((x) => x.pct));
+    const rows = list.map((x, i) => ({ name: x.name, tag: x.tag, pctText: x.pct.toFixed(1) + '%',
+      rowStyle: 'display: flex; flex-direction: column; gap: 8px; padding: 12px 0' + (i ? '; border-top: 1px solid #F0F0F3' : ''),
+      bar: 'display: block; height: 4px; border-radius: 2px; background: #6E52FA; width: ' + Math.round(x.pct / max * 100) + '%' }));
+    const seg = (on) => 'height: 36px; border: 0; border-radius: 9px; font-family: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: #FFFFFF; box-shadow: 0 1px 3px rgba(35, 31, 32, 0.14); font-weight: 600; color: #231F20' : 'background: transparent; font-weight: 500; color: #757373');
+    const st = s.view === 'stocks';
+    return { rows: rows, stocksSel: st ? 'true' : 'false', sectorsSel: st ? 'false' : 'true', stocksStyle: seg(st), sectorsStyle: seg(!st),
+      showStocks: () => this.setState({ view: 'stocks' }), showSectors: () => this.setState({ view: 'sectors' }) };
+  }
+}
+DCScreen.mount(Component, {});
+})();
+</script>
+</body>
+</html>

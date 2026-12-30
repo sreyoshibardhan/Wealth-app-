@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Invest · pay · Pocketful Wealth prototype</title>
+<title>Invest · how to pay · Pocketful Wealth prototype</title>
 <link rel="icon" href="assets/pocketful-logo.png">
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 body{margin:0}
 a{color:#6E52FA}a:hover{color:#5300F4}
+[data-scroll]{scrollbar-width:none}
+[data-scroll]::-webkit-scrollbar{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:#E8E8EE;outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:10px;background:#FFFFFF;border:2px solid #6E52FA;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:8px;background:#FFFFFF;border:2px solid #6E52FA;cursor:pointer}
+input::placeholder{color:#757373}
 </style>
 <link rel="stylesheet" href="css/themes.css">
 <script src="js/theme.js"></script>
@@ -21,17 +27,61 @@ a{color:#6E52FA}a:hover{color:#5300F4}
 <nav class="proto-tabs" aria-label="Main" style="height: 62px; box-sizing: border-box; padding: 8px; background: rgba(244, 244, 244, 0.94); border: 1px solid #FFFFFF; border-radius: 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>Portfolio</a><a href="Explore.dc.html" aria-current="page" style="background: #EDEDED; border-radius: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #6E52FA; font-size: 10px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg>Explore</a><a href="Inbox.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #757373; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"></path></svg>Inbox</a></nav>
 <template id="screen-template">
 <div style="width: 390px; height: 900px; box-sizing: border-box; background: #FFFFFF; color: #231F20; font-family: Figtree, system-ui, sans-serif; position: relative; overflow: hidden; font-variant-numeric: tabular-nums">
-<div style="padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 16px; min-height: 900px; box-sizing: border-box">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 44px"><a href="MFOrder.dc.html" aria-label="Back" style="width: 40px; height: 40px; margin-left: -8px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 18l-6-6 6-6"></path></svg></a><span style="flex: 1; font-size: 16px; font-weight: 500">Review and pay</span></div><div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between"><span style="font-size: 14px; color: #4F4C4D">Monthly SIP</span><span style="font-size: 14px; font-weight: 600">₹15,000</span></div><div style="display: flex; justify-content: space-between"><span style="font-size: 14px; color: #4F4C4D">HDFC Index Fund Nifty 50</span><span style="font-size: 12px; color: #757373">5th of every month</span></div><div style="height: 1px; background: #F0F0F3"></div><div style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Pay today</span><span style="font-size: 15px; font-weight: 600">₹15,000</span></div></div><div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Pay first instalment with</h2></div><label style="padding: 14px 16px; border-radius: 14px; border: 2px solid #6E52FA; background: #F8F5FF; display: flex; align-items: center; gap: 12px"><span style="width: 20px; height: 20px; border-radius: 10px; border: 6px solid #6E52FA; box-sizing: border-box; flex: none"></span><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">UPI · HDFC Bank ••4521</span><span style="font-size: 12px; color: #757373">Approve in your UPI app</span></div></label><label style="padding: 14px 16px; border-radius: 14px; border: 1px solid #E8E8EE; display: flex; align-items: center; gap: 12px"><span style="width: 20px; height: 20px; border-radius: 10px; border: 2px solid #DADADF; box-sizing: border-box; flex: none"></span><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Net banking</span><span style="font-size: 12px; color: #757373">For amounts above ₹1 lakh</span></div></label><div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #231F20">Future instalments</h2></div><div style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8E8EE; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 12px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 12px; background: #E8F6EC; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></div><div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">UPI AutoPay mandate active</span><span style="font-size: 12px; color: #757373">Up to ₹1,00,000 a month · HDFC ••4521</span></div></div></div><div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px"><a href="MFOrderDone.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Pay ₹15,000</a><span style="font-size: 12px; line-height: 1.5; color: #4F4C4D; text-align: center">Units are allotted at the NAV of the day the money reaches the fund.</span></div>
+<div style="height: 56px; padding: 0 12px 0 8px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #F0F0F3"><a href="MFOrder.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 18l-6-6 6-6"></path></svg></a><h1 style="margin: 0; flex: 1; min-width: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Payment</h1></div>
+<div style="margin: 16px 20px 0; padding: 14px 16px; border-radius: 16px; background: #F4F4F4; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+  <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 13px; color: #4F4C4D">Monthly SIP, 5th of every month</span><span style="font-size: 14px; font-weight: 500">HDFC Index Fund Nifty 50 Plan</span></span>
+  <span style="font-size: 20px; font-weight: 600; flex: none">₹15,000</span>
 </div>
-
+<h2 style="margin: 22px 20px 4px; font-size: 16px; font-weight: 600">How do you want to pay?</h2>
+<div role="radiogroup" aria-label="Payment option" style="padding: 0 20px; display: flex; flex-direction: column">
+  <div style="{{ o_auto.wrap }}">
+    <button type="button" role="radio" aria-checked="{{ o_auto.checked }}" onClick="{{ o_auto.pick }}" style="width: 100%; border: 0; background: none; padding: 0; display: flex; align-items: flex-start; gap: 12px; font-family: inherit; text-align: left; color: #231F20; cursor: pointer">
+      <span aria-hidden="true" style="{{ o_auto.dot }}"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">UPI AutoPay · HDFC Bank ••4521</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Already set up, up to ₹1,00,000 a month. First instalment is debited in 2 working days.</span></span>
+    </button>
+    <sc-if value="{{ o_auto.on }}" hint-placeholder-val="{{ false }}"></sc-if>
+  </div>
+  <div style="{{ o_new.wrap }}">
+    <button type="button" role="radio" aria-checked="{{ o_new.checked }}" onClick="{{ o_new.pick }}" style="width: 100%; border: 0; background: none; padding: 0; display: flex; align-items: flex-start; gap: 12px; font-family: inherit; text-align: left; color: #231F20; cursor: pointer">
+      <span aria-hidden="true" style="{{ o_new.dot }}"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">Set up a new autopay</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Approve once in your UPI app; later instalments go out on their own.</span></span>
+    </button>
+    <sc-if value="{{ o_new.on }}" hint-placeholder-val="{{ false }}"><div style="margin: 12px 0 0 32px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #757373">Bank</span><div style="height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #DADADF; display: flex; align-items: center; justify-content: space-between; font-size: 14px">ICICI Bank ••0193<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg></div></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #757373">UPI ID</span><div style="height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #DADADF; display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span>rahul.s@okhdfcbank</span><span style="font-size: 13px; font-weight: 600; color: #15803D">Verified</span></div></div><span style="font-size: 12px; color: #757373">Banks take 4 to 5 working days to approve a new autopay.</span></div></sc-if>
+  </div>
+  <div style="{{ o_upi.wrap }}">
+    <button type="button" role="radio" aria-checked="{{ o_upi.checked }}" onClick="{{ o_upi.pick }}" style="width: 100%; border: 0; background: none; padding: 0; display: flex; align-items: flex-start; gap: 12px; font-family: inherit; text-align: left; color: #231F20; cursor: pointer">
+      <span aria-hidden="true" style="{{ o_upi.dot }}"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">Pay this one now with UPI</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">Approve in your UPI app. Set up autopay later for the next instalments.</span></span>
+    </button>
+    <sc-if value="{{ o_upi.on }}" hint-placeholder-val="{{ false }}"><div style="margin: 12px 0 0 32px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #757373">UPI ID</span><div style="height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #DADADF; display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span>rahul.s@okhdfcbank</span><span style="font-size: 13px; font-weight: 600; color: #15803D">Verified</span></div></div></div></sc-if>
+  </div>
+  <div style="{{ o_nb.wrap }}">
+    <button type="button" role="radio" aria-checked="{{ o_nb.checked }}" onClick="{{ o_nb.pick }}" style="width: 100%; border: 0; background: none; padding: 0; display: flex; align-items: flex-start; gap: 12px; font-family: inherit; text-align: left; color: #231F20; cursor: pointer">
+      <span aria-hidden="true" style="{{ o_nb.dot }}"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">Net banking</span><span style="font-size: 13px; line-height: 1.45; color: #4F4C4D">For amounts above ₹1 lakh, or if you prefer your bank’s site.</span></span>
+    </button>
+    <sc-if value="{{ o_nb.on }}" hint-placeholder-val="{{ false }}"><div style="margin: 12px 0 0 32px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #757373">Bank</span><div style="height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #DADADF; display: flex; align-items: center; justify-content: space-between; font-size: 14px">HDFC Bank ••4521<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F4C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg></div></div></div></sc-if>
+  </div>
+</div>
+<p style="margin: 14px 20px 0; font-size: 12px; line-height: 1.5; color: #757373">You'll confirm this order with an OTP sent to your mobile and email. Units are allotted at the NAV of the day the money reaches the fund.</p>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 28px; background: #FFFFFF; border-top: 1px solid #F0F0F3">
+  <a href="MFOrderDone.dc.html" style="height: 54px; border-radius: 12px; background: #0C0C0C; color: #FFFFFF; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">{{ ctaText }}</a>
+</div>
 </div>
 </template>
 <script src="js/screen-runtime.js"></script>
 <script>
 (function () {
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(props) { super(props); this.state = { pm: 'auto' }; }
+  renderVals() {
+    const s = this.state;
+    const o = (k, i) => ({ on: s.pm === k, checked: s.pm === k ? 'true' : 'false', pick: () => this.setState({ pm: k }),
+      wrap: 'padding: 16px 0' + (i ? '; border-top: 1px solid #F0F0F3' : ''),
+      dot: 'width: 20px; height: 20px; margin-top: 1px; border-radius: 10px; box-sizing: border-box; flex: none; ' + (s.pm === k ? 'border: 6px solid #6E52FA' : 'border: 2px solid #DADADF') });
+    const CTA = { auto: 'Start SIP · ₹15,000', new: 'Set up autopay and pay ₹15,000', upi: 'Pay ₹15,000 with UPI', nb: 'Pay ₹15,000 by net banking' };
+    return { o_auto: o('auto', 0), o_new: o('new', 1), o_upi: o('upi', 2), o_nb: o('nb', 3), ctaText: CTA[s.pm] };
+  }
 }
 DCScreen.mount(Component, {});
 })();
