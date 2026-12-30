@@ -278,7 +278,10 @@ class Component extends DCLogic {
       statusStyle: 'font-size: 13px; font-weight: 600; flex: none; color: ' + (a.soon ? '#B4480F' : '#15803D')
     }));
     return { tops: tops, topRows: topRows, topMore: topMore, rootStyle: rootStyle, tabs: tabs, show: show, gaps: gaps, gap: gap, funds: funds, pms: pms, pmsWrap: pmsWrap, aifs: aifs,
-      goMf: () => this.setState({ filter: 'mf' }), goPms: () => this.setState({ filter: 'pms' }), goAif: () => this.setState({ filter: 'aif' }) };
+      goMf: () => this.setState({ filter: 'mf' }), goPms: () => this.setState({ filter: 'pms' }), goAif: () => this.setState({ filter: 'aif' }),
+      openPortfolio: () => { try { localStorage.setItem('pf-mf-start-tab', 'portfolio'); } catch (e) {} },
+      openSips: () => { try { localStorage.setItem('pf-mf-start-tab', 'sips'); } catch (e) {} },
+      openOrders: () => { try { localStorage.setItem('pf-mf-start-tab', 'orders'); } catch (e) {} } };
   }
 }
 DCScreen.mount(Component, {});

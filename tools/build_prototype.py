@@ -45,7 +45,7 @@ SCREENS_BTN = ('<a href="index.html" aria-label="All screens" title="All screens
 # Same inline styles as the screens' own bar, so the app themes restyle it too.
 CONCEPT_SECTION = re.compile(r"^[ABC] · ")
 NO_TABS = {"RMPlanReview.dc.html", "RMLeads.dc.html"}  # the RM's own app, not the client's
-EXPLORE_TAB = {"Explore", "ExploreStart", "ExploreMF", "ExploreMFNew", "MFSearch", "MFCollection", "MFHoldings", "MFWatchlist", "Deal", "MFDiscover", "MFBuyFund", "MFOrder", "MFPay", "MFOrderDone", "PMSDetail",
+EXPLORE_TAB = {"Explore", "MFStartEmpty", "ExploreStart", "ExploreMF", "ExploreMFNew", "MFSearch", "MFCollection", "MFHoldings", "MFWatchlist", "Deal", "MFDiscover", "MFBuyFund", "MFOrder", "MFPay", "MFOrderDone", "PMSDetail",
                "PMSOnboard", "AIFDetail", "AIFCommit", "CompareMF", "RiskMismatch"}
 INBOX_TAB = {"Inbox", "Reco", "Executed"}
 NO_ACTIVE_TAB = {"Me", "ThemePicker", "ThemeHome"}
