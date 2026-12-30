@@ -299,15 +299,15 @@
     'new': {
       'Home.dc.html': 'HomeStart.dc.html', 'HomeReady.dc.html': 'HomeStart.dc.html',
       'Goals.dc.html': 'PersonaGate.dc.html', 'GoalDetail.dc.html': 'PersonaGate.dc.html',
-      'PortfolioCheck.dc.html': 'PersonaGate.dc.html'
+      'PortfolioCheck.dc.html': 'PersonaGate.dc.html', 'Explore.dc.html': 'ExploreStart.dc.html'
     },
     'planned': {
       'Home.dc.html': 'HomeReady.dc.html', 'HomeStart.dc.html': 'HomeReady.dc.html',
       'Goals.dc.html': 'GoalApprove.dc.html', 'GoalDetail.dc.html': 'GoalApprove.dc.html',
-      'PersonaGate.dc.html': 'GoalApprove.dc.html'
+      'PersonaGate.dc.html': 'GoalApprove.dc.html', 'ExploreStart.dc.html': 'Explore.dc.html'
     },
     'started': {
-      'HomeStart.dc.html': 'Home.dc.html', 'HomeReady.dc.html': 'Home.dc.html', 'PersonaGate.dc.html': 'Goals.dc.html'
+      'HomeStart.dc.html': 'Home.dc.html', 'HomeReady.dc.html': 'Home.dc.html', 'PersonaGate.dc.html': 'Goals.dc.html', 'ExploreStart.dc.html': 'Explore.dc.html'
     }
   };
   var OLD_NAMES = { 'sent': 'planned', 'approved': 'started' };
